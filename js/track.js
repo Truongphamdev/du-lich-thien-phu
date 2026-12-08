@@ -33,11 +33,15 @@
     f("init", id); f("track", "PageView");
   }
 
-  function initGoogle(id) {
+  /** Thẻ Google đã nạp sẵn trong <head> mỗi trang (gtag có sẵn). Trang nào thiếu thì tự tạo
+      gtag để sự kiện không lỗi. Có mã Analytics thì khai báo thêm. */
+  function initGoogle(gaId) {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id));
-    window.gtag("js", new Date()); window.gtag("config", id);
+    if (!window.gtag) { window.gtag = function () { window.dataLayer.push(arguments); }; }
+    if (gaId) {
+      loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId));
+      window.gtag("config", gaId);
+    }
   }
 
   /** Bắn sự kiện Lead sang các nền tảng đang bật. info: { route, car, price }. */
@@ -49,8 +53,8 @@
     if (window.gtag && T.gaId) {
       window.gtag("event", "generate_lead", { route: info.route || "", car: info.car || "", currency: "VND", value: info.value || 0 });
     }
-    if (window.gtag && T.adsConversion) {
-      window.gtag("event", "conversion", { send_to: T.adsConversion, currency: "VND", value: info.value || 0 });
+    if (window.gtag && T.adsLead) {
+      window.gtag("event", "conversion", { send_to: T.adsLead, currency: "VND", value: info.value || 0 });
     }
   }
 
@@ -69,6 +73,7 @@
     var page = location.pathname.replace(/^\/|\.html$/g, "") || "trang-chu";
     if (window.fbq && T.fbPixel) { window.fbq("track", "Contact", { content_name: channel, content_category: page }); }
     if (window.gtag && T.gaId) { window.gtag("event", "contact", { channel: channel, page: page }); }
+    if (window.gtag && T.adsContact) { window.gtag("event", "conversion", { send_to: T.adsContact }); }
   }
 
   function wireContactClicks() {
@@ -79,7 +84,7 @@
   }
 
   if (T.fbPixel) { initFacebook(T.fbPixel); }
-  if (T.gaId) { initGoogle(T.gaId); }
+  initGoogle(T.gaId);
   wireContactClicks();
   window.TP_TRACK = { utm: readUtm, lead: lead, contact: contact };
 })();

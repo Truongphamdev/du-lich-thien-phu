@@ -17,6 +17,13 @@ def head(file, title, desc, og_img="img/hero.jpg"):
     return f'''<!doctype html>
 <html lang="vi">
 <head>
+<!-- Thẻ Google (Google Ads). Mã thẻ lấy trong Google Ads > Mục tiêu > Chuyển đổi > Thiết lập thẻ Google. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZD3P8R5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
