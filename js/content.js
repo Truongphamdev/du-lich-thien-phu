@@ -16,12 +16,12 @@ window.TP_CONTENT = {
     email: "phanson25042102@gmail.com",
     /* URL Web App Google Apps Script nhận form (xem scripts/google-apps-script/HUONG-DAN.md). Để trống = chưa bật. */
     /* Đo lường quảng cáo (js/track.js). Để trống = tắt. fbPixel: ID Meta Pixel; gaId: "G-XXXX";
-       adsConversion: "AW-XXXX/YYYY" nếu dùng Google Ads conversion. */
+       adsContact / adsLead: mã chuyển đổi Google Ads (bấm liên hệ / gửi form). */
     tracking: {
       fbPixel: "871114372694222",
       gaId: "",                /* Google Analytics, dạng G-XXXXXXX */
-      adsContact: "",          /* Google Ads: chuyển đổi bấm Gọi/Zalo/WhatsApp, dạng AW-123/AbCd */
-      adsLead: ""              /* Google Ads: chuyển đổi gửi form đặt xe, dạng AW-123/EfGh */
+      adsContact: "AW-18514642408/9s9bCNPS_ccdEOiLvPxE",       /* Google Ads: chuyển đổi bấm Gọi/Zalo/WhatsApp, dạng AW-123/AbCd */
+      adsLead: "AW-18514642408/iBeqCNDS_ccdEOiLvPxE"         /* Google Ads: chuyển đổi gửi form đặt xe, dạng AW-123/EfGh */
     },
     formUrl: "https://script.google.com/macros/s/AKfycby9SL4NyljqehP0W_WzGXMEKzjpS82L5TrOO11p8NcP1fqCOGKHyH2XS6gC_df6aBlw/exec",
     facebook: "https://www.facebook.com/share/19cJy7iHVu/?mibextid=wwXIfr",
