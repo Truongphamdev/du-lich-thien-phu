@@ -50,12 +50,35 @@ window.TP_CONTENT = {
   ],
 
   /* Tuyến đường & giá trọn xe (VND). km: quãng đường, img: ảnh minh họa điểm đến.
-     from: điểm đi khi không phải Nha Trang (mặc định Nha Trang). */
+     from: điểm đi khi không phải Nha Trang (mặc định Nha Trang).
+     Mọi tuyến chạy hai chiều, cùng giá. 10 tuyến đầu là tuyến chạy quảng cáo. */
   routes: [
+    { id: "nt-dl",  to: "Đà Lạt",            km: "140-150 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/dest-dalat.jpg", img: "img/dest-dalat.svg",     featured: true,
+      note: "Đường đèo Khánh Lê, tài xế quen tay. Lên tới nơi còn kịp cà phê chiều." },
+    { id: "nt-sg",  to: "Sài Gòn",           km: "400-430 km", hours: "≈ 7 giờ",   price: { 4: 2700000, 7: 2800000 }, photo: "img/dest-saigon.jpg", img: "img/dest-saigon.svg",   featured: true,
+      note: "Chạy cao tốc, khởi hành sớm hoặc chạy đêm theo yêu cầu." },
+    { id: "nt-qn",  to: "Quy Nhơn",          km: "220-240 km", hours: "≈ 5 giờ",   price: { 4: 1700000, 7: 1800000 }, photo: "img/dest-quynhon.jpg", img: "img/dest-quynhon.svg",
+      note: "Đường ven biển đẹp, ghé Kỳ Co hoặc Eo Gió trên đường." },
+    { id: "nt-pt",  to: "Phan Thiết",        km: "220-250 km", hours: "≈ 4 giờ",   price: { 4: 1600000, 7: 1700000 }, photo: "img/dest-phanthiet.jpg", img: "img/dest-phanthiet.svg",
+      note: "Thẳng tới Mũi Né, đồi cát và làng chài." },
+    { id: "sg-pt",  from: "Sài Gòn", to: "Phan Thiết", km: "180-200 km", hours: "≈ 3 giờ",   price: { 4: 1400000, 7: 1500000 }, photo: "img/dest-sg-phanthiet.jpg", img: "img/dest-phanthiet.svg",
+      note: "Cao tốc Dầu Giây – Phan Thiết, tới thẳng Mũi Né." },
+    { id: "sg-dl",  from: "Sài Gòn", to: "Đà Lạt",     km: "300-310 km", hours: "≈ 6,5 giờ", price: { 4: 2600000, 7: 2700000 }, photo: "img/dest-sg-dalat.jpg", img: "img/dest-dalat.svg",
+      note: "Qua đèo Bảo Lộc, đón tận nhà hoặc sân bay Tân Sơn Nhất." },
+    { id: "sg-ct",  from: "Sài Gòn", to: "Cần Thơ",    km: "160-170 km", hours: "≈ 3,5 giờ", price: { 4: 1300000, 7: 1400000 }, photo: "img/dest-sg-cantho.jpg", img: "img/dest-saigon.svg",
+      note: "Cao tốc Trung Lương – Mỹ Thuận, về miền Tây trong buổi sáng." },
+    { id: "dl-pt",  from: "Đà Lạt", to: "Phan Thiết",  km: "150-170 km", hours: "≈ 4 giờ",   price: { 4: 1400000, 7: 1500000 }, photo: "img/dest-dl-phanthiet.jpg", img: "img/dest-phanthiet.svg",
+      note: "Từ cao nguyên xuống biển Mũi Né qua đèo Đại Ninh." },
+    { id: "dl-qn",  from: "Đà Lạt", to: "Quy Nhơn",    km: "370-400 km", hours: "≈ 8 giờ",   price: { 4: 2500000, 7: 2600000 }, photo: "img/dest-dl-quynhon.jpg", img: "img/dest-quynhon.svg",
+      note: "Tuyến dài, tài xế nghỉ giữa chặng, có thể ghé Nha Trang ăn trưa." },
+    { id: "dl-th",  from: "Đà Lạt", to: "Tuy Hòa",     km: "260-280 km", hours: "≈ 6 giờ",   price: { 4: 1900000, 7: 2000000 }, photo: "img/dest-dl-tuyhoa.jpg", img: "img/dest-tuyhoa.svg",
+      note: "Xuống đèo Khánh Lê, men biển ra Phú Yên." },
+    { id: "nt-cxr", to: "Sân bay Cam Ranh",  km: "35 km",      hours: "≈ 45 phút", price: { 4: 250000,  7: 300000 },  photo: "img/dest-camranh.jpg", img: "img/dest-camranh.svg",
+      note: "Đón trả tận cổng, canh giờ bay. Máy bay trễ vẫn chờ." },
+    { id: "cxr-dl", from: "Sân bay Cam Ranh", to: "Đà Lạt", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/dest-sbcr-dalat.jpg", img: "img/dest-dalat.svg",
+      note: "Đón ngay cổng ra sân bay, lên thẳng Đà Lạt, không cần vào Nha Trang." },
     { id: "nt-cr",  to: "Cam Ranh",          km: "55-60 km",   hours: "≈ 1 giờ 15", price: { 4: 400000,  7: 450000 },  photo: "img/dest-camranh-tp.jpg", img: "img/dest-camranh.svg",
       note: "Bãi Dài, Bình Ba, cảng Cam Ranh và các resort dọc đường ven biển." },
-    { id: "nt-cxr", to: "Sân bay Cam Ranh",  km: "35 km",      hours: "≈ 45 phút", price: { 4: 250000,  7: 300000 },  photo: "img/dest-camranh.jpg", img: "img/dest-camranh.svg",   featured: true,
-      note: "Đón trả tận cổng, canh giờ bay. Máy bay trễ vẫn chờ." },
     { id: "nt-cl",  to: "Cam Lâm",           km: "30-35 km",   hours: "≈ 40 phút", price: { 4: 250000,  7: 300000 },  photo: "img/dest-camlam.jpg", img: "img/dest-camranh.svg",
       note: "Bãi Dài, các resort Cam Lâm, đón trả tận khách sạn." },
     { id: "nt-nh",  to: "Ninh Hòa",          km: "30-35 km",   hours: "≈ 45 phút", price: { 4: 450000,  7: 500000 },  photo: "img/dest-ninhhoa.jpg", img: "img/dest-tuyhoa.svg",
@@ -64,22 +87,12 @@ window.TP_CONTENT = {
       note: "Đầm Môn, Điệp Sơn, Hòn Gốm, bến tàu ra đảo." },
     { id: "nt-pr",  to: "Phan Rang",         km: "110-130 km", hours: "≈ 2,5 giờ", price: { 4: 800000,  7: 900000 },  photo: "img/dest-phanrang.jpg", img: "img/dest-phanrang.svg",
       note: "Men theo biển, có thể ghé Vĩnh Hy hoặc vườn nho dọc đường." },
-    { id: "nt-dl",  to: "Đà Lạt",            km: "140-150 km", hours: "≈ 3,5 giờ", price: { 4: 850000,  7: 950000 },  photo: "img/dest-dalat.jpg", img: "img/dest-dalat.svg",     featured: true,
-      note: "Đường đèo Khánh Lê, tài xế quen tay. Lên tới nơi còn kịp cà phê chiều." },
-    { id: "cxr-dl", from: "Sân bay Cam Ranh", to: "Đà Lạt", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/dest-sbcr-dalat.jpg", img: "img/dest-dalat.svg",
-      note: "Đón ngay cổng ra sân bay, lên thẳng Đà Lạt, không cần vào Nha Trang." },
-    { id: "nt-pt",  to: "Phan Thiết",        km: "170-180 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/dest-phanthiet.jpg", img: "img/dest-phanthiet.svg",
-      note: "Thẳng tới Mũi Né, đồi cát và làng chài." },
     { id: "nt-bmt", to: "Buôn Ma Thuột",     km: "180-190 km", hours: "≈ 4 giờ",   price: { 4: 1400000, 7: 1500000 }, photo: "img/dest-bmt.jpg", img: "img/dest-dalat.svg",
       note: "Qua đèo Phượng Hoàng, thủ phủ cà phê Tây Nguyên." },
     { id: "nt-th",  to: "Phú Yên",           km: "100-120 km", hours: "≈ 2,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/dest-tuyhoa.jpg", img: "img/dest-tuyhoa.svg",
       note: "Qua đèo Cả, ghé Đại Lãnh, Gành Đá Đĩa, tháp Nhạn Tuy Hòa." },
-    { id: "nt-qn",  to: "Quy Nhơn",          km: "240-280 km", hours: "≈ 5 giờ",   price: { 4: 1500000, 7: 1600000 }, photo: "img/dest-quynhon.jpg", img: "img/dest-quynhon.svg",
-      note: "Đường ven biển đẹp, ghé Kỳ Co hoặc Eo Gió trên đường." },
     { id: "nt-vt",  to: "Vũng Tàu",          km: "320-360 km", hours: "≈ 7 giờ",   price: { 4: 2400000, 7: 2500000 }, photo: "img/dest-vungtau.jpg", img: "img/dest-vungtau.svg",
-      note: "Chạy cao tốc, đi sáng tới nơi kịp ăn trưa hải sản." },
-    { id: "nt-sg",  to: "Sài Gòn",           km: "320-360 km", hours: "≈ 7 giờ",   price: { 4: 2500000, 7: 2600000 }, photo: "img/dest-saigon.jpg", img: "img/dest-saigon.svg",
-      note: "Tuyến dài nhất, khởi hành sớm hoặc chạy đêm theo yêu cầu." }
+      note: "Chạy cao tốc, đi sáng tới nơi kịp ăn trưa hải sản." }
   ],
 
   /* Năm giá trị trong slogan của Thiên Phú, mỗi giá trị kèm một cam kết cụ thể. */

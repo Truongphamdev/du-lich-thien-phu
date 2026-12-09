@@ -74,7 +74,8 @@
               </div>
             </fieldset>
           </div>
-          <div class="field"><label for="bRoute">Tuyến đi</label><select id="bRoute" name="route" required></select></div>
+          <div class="field"><label for="bFrom">Điểm đi</label><select id="bFrom" name="from" required></select></div>
+          <div class="field"><label for="bTo">Điểm đến</label><select id="bTo" name="to" required></select><p class="field__err" data-err="to"></p></div>
           <div class="field"><label for="bCar">Loại xe</label><select id="bCar" name="car"><option value="4">Xe 4 chỗ</option><option value="7">Xe 7 chỗ</option><option value="16">Xe 16 chỗ, báo giá theo tuyến</option></select></div>
           <div class="field"><label for="bDate">Ngày đi</label><input id="bDate" name="date" type="date" required><p class="field__err" data-err="date"></p></div>
           <div class="field"><label for="bTime">Giờ đón</label><input id="bTime" name="time" type="time" value="08:00"></div>
@@ -83,6 +84,7 @@
           <div class="field"><label for="bName">Tên của bạn</label><input id="bName" name="name" type="text" autocomplete="name" placeholder="Nguyễn Minh An" required><p class="field__err" data-err="name"></p></div>
           <div class="field"><label for="bPhone">Số điện thoại</label><input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" required><p class="field__err" data-err="phone"></p></div>
           <div class="field field--full"><label for="bNote">Ghi chú</label><textarea id="bNote" name="note" rows="2" placeholder="Có trẻ nhỏ, hành lý nhiều, muốn ghé thêm điểm, cần hóa đơn…"></textarea></div>
+          <p class="book__price" id="bPrice" aria-live="polite"></p>
           <div class="book__send">
             <button class="btn btn--sun btn--lg" type="submit" data-via="zalo"><span>Gửi qua Zalo</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></button>
             <button class="btn btn--line btn--lg" type="submit" data-via="whatsapp"><span>Gửi qua WhatsApp</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></button>
