@@ -393,14 +393,14 @@ body.is-ready .ring--phone{transition-delay:1.1s}body.is-ready .ring--wa{transit
 .dest img{width:100%;height:auto}
 .dest--featured{grid-column:span 2}
 .dest--featured .core{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
-.dest__body{padding:16px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
-.dest h3{font-size:1.25rem}
+.dest__body{padding:14px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.dest h3{font-size:1.15rem;line-height:1.25}
 .dest--featured h3{font-size:1.5rem}
 .dest__km{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
 .dest__note{grid-column:1/-1;font-size:.92rem;color:var(--ink-2);margin-top:8px;display:none}
 .dest--featured .dest__note{display:block;max-width:40ch}
-.dest__price{text-align:right;grid-column:2;grid-row:1}
-.dest__price small{display:block;font-size:.72rem;color:var(--muted);line-height:1.2}
+.dest__price{display:flex;align-items:baseline;gap:8px}
+.dest__price small{font-size:.78rem;color:var(--muted);line-height:1.2}
 .dest__price b{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--sea-ink);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* bảng giá */

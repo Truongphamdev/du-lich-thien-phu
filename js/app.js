@@ -46,8 +46,11 @@
   /** Điểm đi của tuyến (mặc định Nha Trang). */
   function routeFrom(r) { return r.from || HOME; }
 
-  /** Tên tuyến hai chiều cho bảng giá và ô chọn: "Nha Trang ⇔ Đà Lạt". */
-  function routeLabel(r) { return routeFrom(r) + " ⇔ " + r.to; }
+  /** Tên ngắn cho bảng giá, thẻ tuyến: "TP. Hồ Chí Minh" thành "TP.HCM". */
+  function shortPlace(p) { return p === "TP. Hồ Chí Minh" ? "TP.HCM" : p; }
+
+  /** Tên tuyến hai chiều cho bảng giá và ô chọn: "Đà Lạt ⇔ Nha Trang". */
+  function routeLabel(r) { return shortPlace(routeFrom(r)) + " ⇔ " + shortPlace(r.to); }
 
   /** Tên trên thẻ điểm đến: tuyến từ Nha Trang chỉ ghi nơi đến. */
   function cardLabel(r) { return r.from ? routeLabel(r) : r.to; }

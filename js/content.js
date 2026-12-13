@@ -52,13 +52,13 @@ window.TP_CONTENT = {
   /* Tuyến đường & giá trọn xe (VND), cập nhật 12/2026 theo bảng giá chủ xe.
      km/hours: ước tính. Mọi tuyến chạy hai chiều, cùng giá. featured: thẻ to ở mục điểm đến. */
   routes: [
-    { id: "hcm-mn", from: "TP. Hồ Chí Minh", to: "Mũi Né", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/r-hcm-muine.jpg", img: "img/dest-phanthiet.svg", featured: true,
+    { id: "hcm-mn", from: "TP. Hồ Chí Minh", to: "Mũi Né", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/r-hcm-muine.jpg", img: "img/dest-phanthiet.svg",
       note: "Cao tốc Dầu Giây – Phan Thiết, đón tận nhà hoặc sân bay Tân Sơn Nhất." },
-    { id: "hcm-dl", from: "TP. Hồ Chí Minh", to: "Đà Lạt", km: "300-310 km", hours: "≈ 6,5 giờ", price: { 4: 2400000, 7: 2500000 }, photo: "img/r-hcm-dalat.jpg", img: "img/dest-dalat.svg", featured: true,
+    { id: "hcm-dl", from: "TP. Hồ Chí Minh", to: "Đà Lạt", km: "300-310 km", hours: "≈ 6,5 giờ", price: { 4: 2400000, 7: 2500000 }, photo: "img/r-hcm-dalat.jpg", img: "img/dest-dalat.svg",
       note: "Qua đèo Bảo Lộc hoặc cao tốc mới, dừng nghỉ giữa chặng theo ý bạn." },
     { id: "hcm-vt", from: "TP. Hồ Chí Minh", to: "Vũng Tàu", km: "95-110 km", hours: "≈ 2 giờ", price: { 4: 900000, 7: 1000000 }, photo: "img/r-hcm-vungtau.jpg", img: "img/dest-vungtau.svg",
       note: "Cao tốc Biên Hòa – Vũng Tàu, đi sáng tới nơi kịp tắm biển." },
-    { id: "hcm-nt", from: "TP. Hồ Chí Minh", to: "Nha Trang", km: "420-440 km", hours: "≈ 7 giờ", price: { 4: 2700000, 7: 2800000 }, photo: "img/r-hcm-nhatrang.jpg", img: "img/dest-saigon.svg", featured: true,
+    { id: "hcm-nt", from: "TP. Hồ Chí Minh", to: "Nha Trang", km: "420-440 km", hours: "≈ 7 giờ", price: { 4: 2700000, 7: 2800000 }, photo: "img/r-hcm-nhatrang.jpg", img: "img/dest-saigon.svg",
       note: "Chạy cao tốc suốt tuyến, khởi hành sớm hoặc chạy đêm theo yêu cầu." },
     { id: "hcm-cxr", from: "TP. Hồ Chí Minh", to: "Sân bay Cam Ranh", km: "390-410 km", hours: "≈ 6,5 giờ", price: { 4: 2700000, 7: 2800000 }, photo: "img/r-hcm-sbcr.jpg", img: "img/dest-camranh.svg",
       note: "Đưa thẳng ra sân bay Cam Ranh, canh giờ bay cho bạn." },
@@ -66,7 +66,7 @@ window.TP_CONTENT = {
       note: "Cao tốc Trung Lương – Mỹ Thuận, về miền Tây trong buổi sáng." },
     { id: "cxr-nt", from: "Sân bay Cam Ranh", to: "Nha Trang", km: "35 km", hours: "≈ 45 phút", price: { 4: 300000, 7: 350000 }, photo: "img/r-sbcr-nhatrang.jpg", img: "img/dest-camranh.svg", featured: true,
       note: "Đón trả tận cổng, canh giờ bay. Máy bay trễ vẫn chờ." },
-    { id: "cxr-dl", from: "Sân bay Cam Ranh", to: "Đà Lạt", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/r-sbcr-dalat.jpg", img: "img/dest-dalat.svg", featured: true,
+    { id: "cxr-dl", from: "Sân bay Cam Ranh", to: "Đà Lạt", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/r-sbcr-dalat.jpg", img: "img/dest-dalat.svg",
       note: "Đón ngay cổng ra sân bay, lên thẳng Đà Lạt, không cần vào Nha Trang." },
     { id: "cxr-mn", from: "Sân bay Cam Ranh", to: "Mũi Né", km: "200-220 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/r-sbcr-muine.jpg", img: "img/dest-phanthiet.svg",
       note: "Xuống máy bay đi thẳng Mũi Né theo cao tốc ven biển." },
@@ -114,7 +114,7 @@ window.TP_CONTENT = {
     { title: "Đưa đón sân bay Cam Ranh", text: "Đón tận cổng đến, trả tận khách sạn. Theo dõi giờ bay, trễ không tính thêm phí chờ." },
     { title: "Đà Lạt, Nha Trang và các tỉnh", text: "Phú Yên, Quy Nhơn, Cam Ranh, Mũi Né, TP. Hồ Chí Minh. Một chiều hoặc khứ hồi." },
     { title: "Tour Nha Trang trong ngày", text: "Xe riêng đi Vĩnh Hy, Bãi Dài, Dốc Lết, Ba Hồ hoặc tự chọn điểm, tài xế chờ cả ngày." },
-    { title: "Xe nhiều ngày, ở lại phục vụ", text: "Đi 2 đến 5 ngày quanh Đà Lạt, Phan Thiết hay dọc biển, xe và tài xế theo suốt chuyến." },
+    { title: "Xe nhiều ngày, ở lại phục vụ", text: "Đi 2 đến 5 ngày quanh Đà Lạt, Mũi Né hay dọc biển, xe và tài xế theo suốt chuyến." },
     { title: "Đưa đón đoàn công ty", text: "Xe 7 và 16 chỗ cho đoàn nghỉ mát, hội nghị, team building. Xuất hóa đơn đầy đủ." },
     { title: "Xe một chiều liên tỉnh", text: "Chỉ cần đi một chiều, trả giá một chiều. Không ghép khách, không chờ gom chuyến." }
   ],
