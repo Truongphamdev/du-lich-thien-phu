@@ -74,9 +74,12 @@ def footer(im, s, title, sub):
     fh = F("BeVietnamPro-Bold.ttf", int(22 * s))
     d.text((W / 2, H - bar_h / 2), HOT, font=fh, fill=NAVY, anchor="mm")
     if title:
-        ft = F("BeVietnamPro-ExtraBold.ttf", int(72 * s))
-        fs = F("BeVietnamPro-Medium.ttf", int(23 * s))
         x = int(34 * s)
+        size = int(72 * s)
+        ft = F("BeVietnamPro-ExtraBold.ttf", size)
+        while d.textlength(title, font=ft) > W - 2 * x and size > 30:   # tiêu đề dài thì thu nhỏ cho vừa
+            size -= 2; ft = F("BeVietnamPro-ExtraBold.ttf", size)
+        fs = F("BeVietnamPro-Medium.ttf", int(23 * s))
         y_sub = H - bar_h - int(30 * s)                 # đáy dòng phụ
         y_line = y_sub - int(40 * s)                    # gạch vàng
         y_title = y_line - int(16 * s)                  # đáy tiêu đề

@@ -21,7 +21,7 @@ def head(file, title, desc, og_img="img/hero.jpg"):
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZD3P8R5"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
   gtag('config', 'AW-18514642408');
 </script>
@@ -207,13 +207,13 @@ pages["gioi-thieu.html"] = head("gioi-thieu.html",
 # ------------------------------------------------------------------ BẢNG GIÁ
 
 pages["bang-gia.html"] = head("bang-gia.html",
-    "Bảng giá xe dịch vụ Nha Trang đi Đà Lạt, Cam Ranh, Phan Rang, Sài Gòn — Thiên Phú Travel",
-    "Giá trọn xe 4 chỗ và 7 chỗ, hai chiều: Nha Trang – Đà Lạt 1.000.000, Nha Trang – Sài Gòn 2.700.000, Nha Trang – Quy Nhơn 1.700.000, Nha Trang – Phan Thiết 1.600.000, Sài Gòn – Đà Lạt 2.600.000, Sài Gòn – Phan Thiết 1.400.000, Sài Gòn – Cần Thơ 1.300.000. Đã gồm xăng, cầu đường, tài xế.") + f'''
+    "Bảng giá xe riêng TP.HCM, Mũi Né, Đà Lạt, Nha Trang, Cam Ranh, Quy Nhơn — Thiên Phú Travel",
+    "Giá trọn xe 4 chỗ và 7 chỗ, hai chiều: Đà Lạt – Nha Trang 900.000, sân bay Cam Ranh – Nha Trang 300.000, TP.HCM – Mũi Né 1.400.000, TP.HCM – Đà Lạt 2.400.000, TP.HCM – Nha Trang 2.700.000, Nha Trang – Quy Nhơn 1.600.000. Đã gồm xăng, cầu đường, tài xế.") + f'''
 <section class="phero phero--solo" aria-labelledby="pageTitle">
   <div class="wrap phero__grid">
     <div class="phero__copy">
       <p class="tag intro intro--1">Bảng giá</p>
-      <h1 id="pageTitle" class="split" data-split>Giá trọn xe, một chiều, công khai cho hai mươi tuyến.</h1>
+      <h1 id="pageTitle" class="split" data-split>Giá trọn xe, một chiều, công khai cho mười tám tuyến.</h1>
       <p class="phero__lede intro intro--3">Đây là giá cho cả xe, không phải giá mỗi người. Đã gồm xăng, phí cầu đường và tài xế.</p>
       <div class="phero__actions intro intro--4">{btn_call()}{btn_line("Gửi yêu cầu báo giá", "dat-xe.html")}</div>
     </div>
@@ -346,7 +346,7 @@ pages["lien-he.html"] = head("lien-he.html",
     <ul class="services" id="serviceList"></ul>
     <h3 class="area-title rv">Khu vực hoạt động</h3>
     <ul class="area rv">
-      <li>Nha Trang</li><li>Cam Ranh</li><li>Đà Lạt</li><li>Phan Rang</li><li>Phú Yên</li><li>Cam Lâm</li><li>Ninh Hòa</li><li>Vạn Ninh</li><li>Buôn Ma Thuột</li><li>Phan Thiết</li><li>Quy Nhơn</li><li>Vũng Tàu</li><li>Sài Gòn</li>
+      <li>TP. Hồ Chí Minh</li><li>Mũi Né</li><li>Đà Lạt</li><li>Nha Trang</li><li>Sân bay Cam Ranh</li><li>Cam Ranh</li><li>Phú Yên</li><li>Quy Nhơn</li><li>Vũng Tàu</li><li>Cần Thơ</li>
     </ul>
   </div>
 </section>

@@ -95,7 +95,18 @@
       '<span class="ring__bar">' + esc(b.hotline[1]) + "</span></a>" +
       '<div class="ring-stack">' +
       ring("ring--wa", "https://wa.me/" + esc(b.whatsapp), "Chat WhatsApp", ICON_WA, blank) + "</a>" +
-      ring("ring--zalo", "https://zalo.me/" + esc(b.zalo), "Chat Zalo", ICON_ZALO, blank) + "</a></div>";
+      ring("ring--zalo", "https://zalo.me/" + esc(b.zalo), "Chat Zalo", ICON_ZALO, blank) + "</a></div>" +
+      mobileBar();
+  }
+
+  /** Thanh 3 nút dưới đáy màn hình điện thoại: Zalo, Đặt xe ngay, Gọi. */
+  function mobileBar() {
+    var b = C.brand, blank = ' target="_blank" rel="noopener"';
+    var bookHref = currentPage() === "index.html" ? "#dat-xe" : "/#dat-xe";
+    return '<nav class="mbar" aria-label="Liên hệ nhanh">' +
+      '<a class="mbar__zalo" href="https://zalo.me/' + esc(b.zalo) + '"' + blank + '>' + ICON_ZALO + "Zalo</a>" +
+      '<a class="mbar__book" href="' + bookHref + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v13H4zM4 8h12M7 2v4M13 2v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Đặt xe ngay</a>' +
+      '<a class="mbar__call" href="tel:' + esc(b.hotlineTel[1]) + '">' + ICON_PHONE_RING + "Gọi</a></nav>";
   }
 
   function mount(id, html) {
