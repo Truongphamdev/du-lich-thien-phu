@@ -16,7 +16,7 @@ PAGE_META = {
     "bang-gia": (
         ("Bảng giá xe riêng {routes} tuyến — Thiên Phú Travel",
          "Private Car Transfer Prices, {routes} Routes — Thien Phu Travel",
-         "Цены на трансфер, {routes} маршрутов — Thien Phu Travel"),
+         "Цены на трансфер, {routes_ru} — Thien Phu Travel"),
         ("Giá trọn xe 4 chỗ và 7 chỗ, hai chiều: Sân bay Cam Ranh – Nha Trang 400.000đ, Đà Lạt – Nha Trang 900.000đ, TP.HCM – Mũi Né 1.400.000đ, TP.HCM – Đà Lạt 2.400.000đ. Đã gồm xăng, cầu đường, tài xế.",
          "Fixed price per car, sedan or SUV: Cam Ranh Airport – Nha Trang from 400,000 VND, Da Lat – Nha Trang from 900,000 VND, Ho Chi Minh City – Mui Ne from 1,400,000 VND. Fuel, tolls and driver included.",
          "Фиксированная цена за автомобиль: аэропорт Камрань – Нячанг от 400 000 донгов, Далат – Нячанг от 900 000, Хошимин – Муйне от 1 400 000. Топливо, платные дороги и водитель включены."),
@@ -27,7 +27,7 @@ PAGE_META = {
          "Все трансферы во Вьетнаме — Thien Phu Travel"),
         ("{routes} tuyến xe riêng giá công khai: TP.HCM, Mũi Né, Đà Lạt, Nha Trang, sân bay Cam Ranh, Quy Nhơn, Phú Yên, Đà Nẵng, Vũng Tàu, Cần Thơ.",
          "{routes} private car routes with fixed prices: Ho Chi Minh City, Mui Ne, Da Lat, Nha Trang, Cam Ranh Airport, Quy Nhon, Da Nang, Vung Tau and more.",
-         "{routes} маршрутов трансфера с фиксированными ценами: Хошимин, Муйне, Далат, Нячанг, аэропорт Камрань, Куинён, Дананг, Вунгтау и другие."),
+         "{routes_ru} трансфера с фиксированными ценами: Хошимин, Муйне, Далат, Нячанг, аэропорт Камрань, Куинён, Дананг, Вунгтау и другие."),
     ),
     "cam-nang": (
         ("Cẩm nang du lịch Việt Nam bằng xe riêng — Thiên Phú Travel",
@@ -173,7 +173,7 @@ STR = {
     "tx_title": ("Tất cả <em>tuyến xe riêng</em>", "All private car <em>transfers</em>", "Все <em>трансферы</em>"),
     "tx_lede": ("{routes} tuyến giá công khai giữa TP.HCM, Mũi Né, Đà Lạt, Nha Trang, Cam Ranh và miền Trung. Chọn tuyến để xem giá từng loại xe.",
                 "{routes} routes with fixed prices between Ho Chi Minh City, Mui Ne, Da Lat, Nha Trang, Cam Ranh and Central Vietnam. Pick a route to see prices for every vehicle.",
-                "{routes} маршрутов с фиксированными ценами: Хошимин, Муйне, Далат, Нячанг, Камрань и Центральный Вьетнам. Выберите маршрут, чтобы увидеть цены."),
+                "{routes_ru} с фиксированными ценами: Хошимин, Муйне, Далат, Нячанг, Камрань и Центральный Вьетнам. Выберите маршрут, чтобы увидеть цены."),
     "rt_h1": ("Xe riêng {a} – {b}", "{a} to {b} private car transfer", "Трансфер {a} – {b}"),
     "rt_lede": ("Xe riêng có tài xế, đón tận nơi, giá trọn gói từ {p}/xe, đã gồm xăng, cầu đường.",
                 "Private car with driver, door-to-door, fixed price from {p} per vehicle. Fuel and tolls included.",

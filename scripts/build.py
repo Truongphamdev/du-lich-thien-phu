@@ -24,6 +24,8 @@ SITE = "https://phucphucar.com"
 LANGS = ("vi", "en", "ru")
 PAGES = ("index", "tuyen", "bang-gia", "cam-nang", "dat-xe", "gioi-thieu", "lien-he")
 N_ROUTES = str(len(ROUTES))
+# "24 маршрута" / "25 маршрутов": số nhiều tiếng Nga theo số tuyến.
+N_ROUTES_RU = f"{len(ROUTES)} {ru_plural(len(ROUTES), 'маршрут', 'маршрута', 'маршрутов')}"
 OG_LOCALE = {"vi": "vi_VN", "en": "en_US", "ru": "ru_RU"}
 LANG_NAME = {"vi": "Tiếng Việt", "en": "English", "ru": "Русский"}
 
@@ -131,11 +133,11 @@ class Page(MorePages):
     def t(self, key: str) -> str:
         """Chữ của khóa `key` ở ngôn ngữ trang; thiếu bản dịch thì dùng tiếng Việt. {routes} = số tuyến."""
         row = STR[key]
-        return (row[LANGS.index(self.lang)] or row[0]).replace("{routes}", N_ROUTES)
+        return (row[LANGS.index(self.lang)] or row[0]).replace("{routes_ru}", N_ROUTES_RU).replace("{routes}", N_ROUTES)
 
     def pick(self, row: tuple) -> str:
         """Lấy phần tử theo ngôn ngữ từ bộ (vi, en, ru)."""
-        return (row[LANGS.index(self.lang)] or row[0]).replace("{routes}", N_ROUTES)
+        return (row[LANGS.index(self.lang)] or row[0]).replace("{routes_ru}", N_ROUTES_RU).replace("{routes}", N_ROUTES)
 
     def meta(self) -> tuple[str, str, str]:
         """(tiêu đề, mô tả, ảnh chia sẻ) của trang."""
