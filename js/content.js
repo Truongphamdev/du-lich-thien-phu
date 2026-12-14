@@ -44,6 +44,7 @@ window.TP_CONTENT = {
 
   /* Tuyến đường & giá trọn xe một chiều (VND), 12/2026 theo bảng giá web mẫu khách chọn.
      price: { 4: xe 4 chỗ, 7: xe 7 chỗ, 16: xe 16 chỗ, 9: Limousine 9 chỗ }; thiếu loại nào là báo giá riêng.
+     4 tuyến Phú Yên, Quy Nhơn: giá 16 chỗ và Limousine là giá ước (web mẫu không có), chờ khách chốt.
      km/hours: ước tính. Mọi tuyến chạy hai chiều, cùng giá.  */
   routes: [
     { id: "hcm-mn", from: "TP. Hồ Chí Minh", to: "Mũi Né", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/hcm-muine.jpg",
@@ -74,13 +75,13 @@ window.TP_CONTENT = {
       note: "Xuống đèo Khánh Lê, tới Bãi Dài, Bình Ba và các resort Cam Ranh." },
     { id: "dl-nt", from: "Đà Lạt", to: "Nha Trang", km: "140-150 km", hours: "≈ 3,5 giờ", price: { 4: 900000, 7: 1000000, 16: 2000000, 9: 2400000 }, photo: "img/p/dalat-nhatrang.jpg",
       note: "Đường đèo Khánh Lê, tài xế quen tay, chạy hai chiều mỗi ngày." },
-    { id: "nt-py", from: "Nha Trang", to: "Phú Yên", km: "100-120 km", hours: "≈ 2,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/p/nhatrang-phuyen.jpg",
+    { id: "nt-py", from: "Nha Trang", to: "Phú Yên", km: "100-120 km", hours: "≈ 2,5 giờ", price: { 4: 1000000, 7: 1100000, 16: 2100000, 9: 2600000 }, photo: "img/p/nhatrang-phuyen.jpg",
       note: "Qua đèo Cả, ghé Đại Lãnh, Gành Đá Đĩa, tháp Nhạn Tuy Hòa." },
-    { id: "nt-qn", from: "Nha Trang", to: "Quy Nhơn", km: "220-240 km", hours: "≈ 5 giờ", price: { 4: 1600000, 7: 1700000 }, photo: "img/p/nhatrang-quynhon.jpg",
+    { id: "nt-qn", from: "Nha Trang", to: "Quy Nhơn", km: "220-240 km", hours: "≈ 5 giờ", price: { 4: 1600000, 7: 1700000, 16: 2900000, 9: 3600000 }, photo: "img/p/nhatrang-quynhon.jpg",
       note: "Đường ven biển đẹp, ghé Kỳ Co hoặc Eo Gió trên đường." },
-    { id: "dl-py", from: "Đà Lạt", to: "Phú Yên", km: "260-280 km", hours: "≈ 6 giờ", price: { 4: 1600000, 7: 1700000 }, photo: "img/p/dalat-phuyen.jpg",
+    { id: "dl-py", from: "Đà Lạt", to: "Phú Yên", km: "260-280 km", hours: "≈ 6 giờ", price: { 4: 1600000, 7: 1700000, 16: 2900000, 9: 3600000 }, photo: "img/p/dalat-phuyen.jpg",
       note: "Xuống đèo Khánh Lê, men biển ra Phú Yên." },
-    { id: "dl-qn", from: "Đà Lạt", to: "Quy Nhơn", km: "370-400 km", hours: "≈ 8 giờ", price: { 4: 2400000, 7: 2500000 }, photo: "img/p/dalat-quynhon.jpg",
+    { id: "dl-qn", from: "Đà Lạt", to: "Quy Nhơn", km: "370-400 km", hours: "≈ 8 giờ", price: { 4: 2400000, 7: 2500000, 16: 4500000, 9: 6000000 }, photo: "img/p/dalat-quynhon.jpg",
       note: "Tuyến dài, tài xế nghỉ giữa chặng, có thể ghé Nha Trang ăn trưa." }
   ]
 };
