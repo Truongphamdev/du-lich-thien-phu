@@ -17,9 +17,9 @@ PAGE_META = {
         ("Bảng giá xe riêng 18 tuyến — Thiên Phú Travel",
          "Private Car Transfer Prices, 18 Routes — Thien Phu Travel",
          "Цены на трансфер, 18 маршрутов — Thien Phu Travel"),
-        ("Giá trọn xe 4 chỗ và 7 chỗ, hai chiều: Sân bay Cam Ranh – Nha Trang 300.000đ, Đà Lạt – Nha Trang 900.000đ, TP.HCM – Mũi Né 1.400.000đ, TP.HCM – Đà Lạt 2.400.000đ. Đã gồm xăng, cầu đường, tài xế.",
-         "Fixed price per car, sedan or SUV: Cam Ranh Airport – Nha Trang from 300,000 VND, Da Lat – Nha Trang from 900,000 VND, Ho Chi Minh City – Mui Ne from 1,400,000 VND. Fuel, tolls and driver included.",
-         "Фиксированная цена за автомобиль: аэропорт Камрань – Нячанг от 300 000 донгов, Далат – Нячанг от 900 000, Хошимин – Муйне от 1 400 000. Топливо, платные дороги и водитель включены."),
+        ("Giá trọn xe 4 chỗ và 7 chỗ, hai chiều: Sân bay Cam Ranh – Nha Trang 400.000đ, Đà Lạt – Nha Trang 900.000đ, TP.HCM – Mũi Né 1.400.000đ, TP.HCM – Đà Lạt 2.400.000đ. Đã gồm xăng, cầu đường, tài xế.",
+         "Fixed price per car, sedan or SUV: Cam Ranh Airport – Nha Trang from 400,000 VND, Da Lat – Nha Trang from 900,000 VND, Ho Chi Minh City – Mui Ne from 1,400,000 VND. Fuel, tolls and driver included.",
+         "Фиксированная цена за автомобиль: аэропорт Камрань – Нячанг от 400 000 донгов, Далат – Нячанг от 900 000, Хошимин – Муйне от 1 400 000. Топливо, платные дороги и водитель включены."),
     ),
     "dat-xe": (
         ("Đặt xe riêng — Thiên Phú Travel",

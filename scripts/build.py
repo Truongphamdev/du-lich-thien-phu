@@ -166,7 +166,7 @@ class Page:
             '"name":"Thiên Phú Travel","url":"' + SITE + url(self.lang) + '","foundingDate":"2011",'
             '"areaServed":["Ho Chi Minh City","Mui Ne","Da Lat","Nha Trang","Cam Ranh","Phu Yen","Quy Nhon","Vung Tau","Can Tho"],'
             '"telephone":"+84964559794","email":"' + EMAIL + '","sameAs":["' + FACEBOOK + '"],'
-            '"openingHours":"Mo-Su 00:00-24:00","priceRange":"300.000₫ - 2.800.000₫"}</script>\n'
+            '"openingHours":"Mo-Su 00:00-24:00","priceRange":"400.000₫ - 2.800.000₫"}</script>\n'
         )
 
     def lang_menu(self) -> str:
