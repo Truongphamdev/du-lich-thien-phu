@@ -212,7 +212,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------- vì sao chọn, dịch vụ */
 .why { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-.why__card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 14px; text-align: center; }
+.why__card { min-width: 0; hyphens: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 14px; text-align: center; }
 .why__ic { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; background: var(--blue); color: #fff; }
 .why__ic .ic { width: 24px; height: 24px; }
 .why__card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
@@ -260,6 +260,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contact__list { display: grid; gap: 14px; margin-bottom: 20px; }
 .contact__list li, .area { display: flex; align-items: center; gap: 14px; }
 .contact__list li > span, .area > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--blue); color: #fff; flex: none; }
+.contact > *, .contact__list li > div, .area > div { min-width: 0; overflow-wrap: anywhere; }
 .contact__list a { color: var(--navy); text-decoration: none; }
 .contact__list a:hover { color: var(--blue); }
 .contact__list small { display: block; color: var(--mute); font-size: 13px; }
@@ -271,6 +272,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .help h3 { color: #fff; font-size: 20px; }
 .help p { margin: 6px 0 18px; color: #C9D6EE; }
 .help__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.help .btn { overflow-wrap: normal; white-space: nowrap; padding-inline: 12px; }
 
 /* ---------------------------------------------------------------- trang con */
 .phero { position: relative; min-height: 260px; display: flex; align-items: flex-end; overflow: hidden; background: var(--navy); }
@@ -358,6 +360,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero__banner { min-height: 0; }
   .hero__banner::after { background: linear-gradient(180deg, rgba(7, 26, 58, .55), rgba(7, 26, 58, .8)); }
   .hero__copy { padding: 34px 0 104px; }
+  .hero__title { font-size: min(7.4vw, 40px); }
   .hero__perks { gap: 12px; justify-content: space-between; }
   .hero__perks li { width: 72px; font-size: 11.5px; }
   .hero__perks span { width: 44px; height: 44px; }
@@ -405,6 +408,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ptable .num { text-align: left; }
   .ptable td.num::before { content: attr(data-label); display: block; font: 600 12px var(--body); color: var(--mute); }
   .ptable td:last-child { width: auto; }
+}
+
+/* Điện thoại nhỏ (320–380px): nút đặt xe trong bảng giá xuống dòng riêng */
+@media (max-width: 380px) {
+  .ptable tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ptable td.num { font-size: 15px; }
+  .ptable td:last-child { grid-column: 1 / -1; margin-top: 8px; }
+  .ptable td:last-child .btn { width: 100%; }
+  #dich-vu .why { grid-template-columns: 1fr; }
+  .help__btns { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

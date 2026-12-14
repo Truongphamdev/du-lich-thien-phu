@@ -225,7 +225,7 @@ STR = {
 
 # (icon, tiêu đề, mô tả) — mỗi phần tử là bộ (vi, en, ru)
 WHY = [
-    ("car", ("Xe riêng", "Private transfers", "Индивидуально"),
+    ("car", ("Xe riêng", "Private transfers", "Своя машина"),
      ("Đón tận nơi, không ghép khách, chạy giờ bạn chọn.", "Door-to-door service with no shared rides.", "От двери до двери, без попутчиков, в удобное время.")),
     ("user", ("Tài xế quen đường", "Professional drivers", "Опытные водители"),
      ("Chạy tuyến từ 2011, lái chắc tay, thân thiện.", "Experienced and friendly local drivers.", "Местные водители с опытом с 2011 года.")),
@@ -290,19 +290,19 @@ SERVICES = [
 ]
 
 QUOTES = [
-    {"name": "Minh Thư", "initial": "T",
+    {"name": ("Minh Thư", "Minh Thu", "Минь Тхы"), "initial": "T",
      "where": ("Nha Trang – Đà Lạt", "Nha Trang – Da Lat", "Нячанг – Далат"),
      "title": ("Đúng giờ, xe chạy chắc", "On time, smooth ride", "Вовремя и комфортно"),
      "text": ("Đặt tối hôm trước, sáng sớm anh tài đã đứng trước khách sạn. Đèo Khánh Lê sương mù mà xe chạy rất chắc, hai bé ngủ một mạch tới Đà Lạt.",
               "Booked the evening before and the driver was at our hotel early in the morning. Foggy mountain pass, yet a very steady ride; the kids slept all the way to Da Lat.",
               "Заказали вечером, утром водитель уже ждал у отеля. Туман на перевале, но ехали очень уверенно — дети проспали до самого Далата.")},
-    {"name": "Hoàng Nam", "initial": "N",
+    {"name": ("Hoàng Nam", "Hoang Nam", "Хоанг Нам"), "initial": "N",
      "where": ("Đón sân bay Cam Ranh", "Cam Ranh Airport pickup", "Встреча в аэропорту Камрань"),
      "title": ("Máy bay trễ vẫn chờ", "Waited despite the delay", "Дождались несмотря на задержку"),
      "text": ("Máy bay trễ hơn một tiếng, tài xế vẫn canh và nhắn tin trước. Ra cổng là có xe, giá đúng như đã báo qua Zalo.",
               "Our flight was over an hour late, but the driver tracked it and messaged us. The car was right at the exit and the price was exactly as quoted.",
               "Рейс задержали больше чем на час, но водитель следил за ним и написал заранее. Машина ждала у выхода, цена — как договаривались.")},
-    {"name": "Lan & friends", "initial": "L",
+    {"name": ("Lan và nhóm bạn", "Lan & friends", "Лан и друзья"), "initial": "L",
      "where": ("Nha Trang – Quy Nhơn", "Nha Trang – Quy Nhon", "Нячанг – Куинён"),
      "title": ("Rộng rãi, thoải mái", "Spacious and relaxed", "Просторно и спокойно"),
      "text": ("Sáu người lấy xe 7 chỗ, dọc đường muốn ghé Eo Gió chụp hình, anh tài chờ thoải mái không hối. Tính ra rẻ hơn đi từng chặng.",

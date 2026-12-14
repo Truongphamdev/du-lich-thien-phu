@@ -404,7 +404,7 @@ class Page:
         stars = "".join(icon("star") for _ in range(5))
         cards = "".join(
             f'<article class="rev"><div class="rev__stars" aria-label="5/5">{stars}</div><h3>{self.pick(q["title"])}</h3>'
-            f'<p>{self.pick(q["text"])}</p><div class="rev__who"><span aria-hidden="true">{q["initial"]}</span><div><b>{q["name"]}</b><small>{self.pick(q["where"])}</small></div></div></article>'
+            f'<p>{self.pick(q["text"])}</p><div class="rev__who"><span aria-hidden="true">{q["initial"]}</span><div><b>{self.pick(q["name"])}</b><small>{self.pick(q["where"])}</small></div></div></article>'
             for q in QUOTES
         )
         return f'''
