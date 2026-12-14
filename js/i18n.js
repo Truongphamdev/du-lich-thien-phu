@@ -22,14 +22,12 @@
     bags_16: ["10–15 vali", "10–15 luggage", "10–15 чемоданов"],
     bags_9: ["6–8 vali", "6–8 luggage", "6–8 чемоданов"],
     too_small: ["Không đủ chỗ cho {n} khách", "Not enough seats for {n} passengers", "Мало мест для {n} пассажиров"],
-    round_x2: ["khứ hồi", "round trip", "туда-обратно"],
     from: ["Từ", "From", "от"],
     on_request: ["Báo giá riêng", "On request", "По запросу"],
     ask_quote: ["Liên hệ báo giá", "Ask for a quote", "Цена по запросу"],
     view_prices: ["Xem giá", "View prices", "Смотреть цены"],
     book: ["Đặt xe", "Book", "Заказать"],
     select_car: ["Chọn xe", "Select vehicle", "Выбрать"],
-    max_pax: ["Tối đa {n} khách", "Up to {n} passengers", "До {n} пассажиров"],
     other_place: ["Nơi khác", "Other location", "Другое место"],
     trip_1c: ["một chiều", "one way", "в одну сторону"],
     trip_kh: ["khứ hồi", "round trip", "туда и обратно"],
@@ -60,6 +58,8 @@
                    "Данные заказа скопированы. Вставьте их в открывшийся чат Zalo и отправьте."],
     ok_zalo_open: ["Đã mở Zalo. Nhắn giúp: {x}", "Zalo is open. Please send: {x}", "Zalo открыт. Отправьте: {x}"],
     pax_n: ["{n} khách", "{n} passengers", "пассажиров: {n}"],
+    pax_1: ["1 khách", "1 passenger", "1 пассажир"],
+    bags_1: ["1 vali", "1 suitcase", "1 чемодан"],
     bags_none: ["không có", "none", "без багажа"],
     bags_n: ["{n} vali", "{n} suitcases", "чемоданов: {n}"],
     msg_hello: ["Chào Thiên Phú Travel, mình muốn đặt", "Hello Thien Phu Travel, I would like to book a car:", "Здравствуйте, Thien Phu Travel! Хочу заказать автомобиль:"],
@@ -71,22 +71,35 @@
     msg_price: ["Giá trên web", "Website price", "Цена на сайте"],
     msg_name: ["Tên", "Name", "Имя"],
     msg_phone: ["SĐT", "Phone", "Телефон"],
-    msg_note: ["Ghi chú", "Notes", "Комментарий"]
+    msg_note: ["Ghi chú", "Notes", "Комментарий"],
+    msg_pick: ["Đón tại", "Pickup", "Адрес подачи"],
+    msg_drop: ["Trả tại", "Drop-off", "Адрес высадки"],
+    msg_flight: ["Chuyến bay", "Flight", "Рейс"],
+    msg_return: ["Chiều về", "Return", "Обратно"],
+    msg_contact: ["Liên hệ qua", "Contact via", "Связь через"],
+    via_whatsapp: ["WhatsApp", "WhatsApp", "WhatsApp"],
+    via_zalo: ["Zalo", "Zalo", "Zalo"],
+    via_phone: ["Gọi điện", "Phone call", "Звонок"],
+    via_email: ["Email", "Email", "E-mail"],
+    prices_for: ["Giá cho tuyến", "Prices for", "Цены на маршрут"],
+    lab_oneway: ["Một chiều", "One way", "В одну сторону"],
+    lab_round: ["Khứ hồi", "Round trip", "Туда и обратно"],
+    usd: ["(~ {n} USD)", "(~ {n} USD)", "(~ {n} USD)"],
+    seats_n: ["{n} chỗ", "{n} seats", "{n} мест"],
+    ph_pick: ["Khách sạn, địa chỉ hoặc sân bay ở {x}", "Hotel, address or airport in {x}", "Отель, адрес или аэропорт: {x}"],
+    ph_drop: ["Khách sạn hoặc địa chỉ ở {x}", "Hotel or address in {x}", "Отель или адрес: {x}"],
+    err_pick: ["Nhập điểm đón cụ thể (khách sạn, địa chỉ, sân bay).", "Please enter the exact pickup location.", "Укажите точный адрес подачи."],
+    err_drop: ["Nhập điểm trả cụ thể.", "Please enter the exact drop-off location.", "Укажите точный адрес высадки."],
+    err_time: ["Chọn giờ đón.", "Please choose a pickup time.", "Выберите время подачи."],
+    err_rdate: ["Ngày về phải sau ngày đi.", "Return date must be after the pickup date.", "Дата возвращения должна быть позже даты поездки."],
+    err_email: ["Email chưa đúng, ví dụ ten@gmail.com.", "Please enter a valid email address.", "Укажите корректный e-mail."],
+    ok_phone: ["Thiên Phú sẽ gọi cho bạn theo số {x} trong ít phút để xác nhận.", "We will call you at {x} within a few minutes to confirm.", "Мы позвоним вам по номеру {x} в течение нескольких минут."],
+    ok_email: ["Thiên Phú sẽ gửi xác nhận tới {x} và gọi lại nếu cần.", "We will send the confirmation to {x} shortly.", "Мы отправим подтверждение на {x} в ближайшее время."]
   };
 
-  /* Tên địa điểm: [tiếng Việt đầy đủ, tiếng Việt ngắn, Anh, Nga]. */
-  var PLACES = {
-    "TP. Hồ Chí Minh": ["TP. Hồ Chí Minh", "TP.HCM", "Ho Chi Minh City", "Хошимин"],
-    "Mũi Né": ["Mũi Né", "Mũi Né", "Mui Ne", "Муйне"],
-    "Đà Lạt": ["Đà Lạt", "Đà Lạt", "Da Lat", "Далат"],
-    "Nha Trang": ["Nha Trang", "Nha Trang", "Nha Trang", "Нячанг"],
-    "Sân bay Cam Ranh": ["Sân bay Cam Ranh", "Sân bay Cam Ranh", "Cam Ranh Airport", "Аэропорт Камрань"],
-    "Cam Ranh": ["Cam Ranh", "Cam Ranh", "Cam Ranh", "Камрань"],
-    "Vũng Tàu": ["Vũng Tàu", "Vũng Tàu", "Vung Tau", "Вунгтау"],
-    "Cần Thơ": ["Cần Thơ", "Cần Thơ", "Can Tho", "Кантхо"],
-    "Phú Yên": ["Phú Yên", "Phú Yên", "Phu Yen", "Фуйен"],
-    "Quy Nhơn": ["Quy Nhơn", "Quy Nhơn", "Quy Nhon", "Куинён"]
-  };
+  /* Tên địa điểm 3 thứ tiếng nằm ở content.js (places), dùng chung với scripts/build.py. */
+  var PLACES = (window.TP_CONTENT && window.TP_CONTENT.places) || {};
+  var USD_RATE = (window.TP_CONTENT && window.TP_CONTENT.brand.usdRate) || 0;
 
   /** Chữ của khóa `key` ở ngôn ngữ trang; `vars` thay {n}, {x}. `forceVi` lấy bản tiếng Việt. */
   function t(key, vars, forceVi) {
@@ -131,5 +144,11 @@
     return p === "/" ? (prefix || "/") : prefix + p;
   }
 
-  window.TP_I18N = { lang: lang, t: t, place: place, money: money, duration: duration, km: km, path: path };
+  /** Giá đô tham khảo cho khách nước ngoài: "(~ 54 USD)"; trang tiếng Việt không hiện. */
+  function usd(n) {
+    if (lang === "vi" || !USD_RATE || !n) { return ""; }
+    return t("usd", { n: Math.round(n / USD_RATE) });
+  }
+
+  window.TP_I18N = { lang: lang, t: t, place: place, money: money, usd: usd, duration: duration, km: km, path: path };
 })();

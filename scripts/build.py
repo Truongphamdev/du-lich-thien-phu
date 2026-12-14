@@ -16,11 +16,14 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from i18n_text import FAQ, INCL, PAGE_META, QUOTES, SERVICES, STR, VALUES, WHY  # noqa: E402
+from pages_more import MorePages, dynamic_pages  # noqa: E402
+from site_data import ROUTES, ru_plural  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://phucphucar.com"
 LANGS = ("vi", "en", "ru")
-PAGES = ("index", "bang-gia", "dat-xe", "gioi-thieu", "lien-he")
+PAGES = ("index", "tuyen", "bang-gia", "cam-nang", "dat-xe", "gioi-thieu", "lien-he")
+N_ROUTES = str(len(ROUTES))
 OG_LOCALE = {"vi": "vi_VN", "en": "en_US", "ru": "ru_RU"}
 LANG_NAME = {"vi": "Tiếng Việt", "en": "English", "ru": "Русский"}
 
@@ -97,25 +100,56 @@ def url(lang: str, page: str = "index", anchor: str = "") -> str:
     return path + (f"#{anchor}" if anchor else "")
 
 
-class Page:
-    """Bộ dựng một trang ở một ngôn ngữ: giữ `lang`, `page` và hàm lấy chữ `t`."""
+class Page(MorePages):
+    """Bộ dựng một trang ở một ngôn ngữ: giữ `lang`, `page` (vd. "bang-gia", "tuyen/da-lat-nha-trang"),
+    `item` (dữ liệu tuyến / bài viết với trang sinh từ dữ liệu) và hàm lấy chữ `t`."""
 
-    def __init__(self, lang: str, page: str) -> None:
+    SITE, WA, ZALO, PHONE_TEL = SITE, WA, ZALO, PHONE_TEL
+
+    def __init__(self, lang: str, page: str, item: dict | None = None) -> None:
         self.lang = lang
         self.page = page
+        self.item = item or {}
+
+    @staticmethod
+    def icon(name: str, cls: str = "ic") -> str:
+        return icon(name, cls)
+
+    @staticmethod
+    def esc(s: str) -> str:
+        return esc(s)
+
+    @staticmethod
+    def url(lang: str, page: str = "index", anchor: str = "") -> str:
+        return url(lang, page, anchor)
+
+    @property
+    def section(self) -> str:
+        """Mục menu của trang: "tuyen/abc" thuộc "tuyen"."""
+        return self.page.split("/")[0]
 
     def t(self, key: str) -> str:
-        """Chữ của khóa `key` ở ngôn ngữ trang; thiếu bản dịch thì dùng tiếng Việt."""
+        """Chữ của khóa `key` ở ngôn ngữ trang; thiếu bản dịch thì dùng tiếng Việt. {routes} = số tuyến."""
         row = STR[key]
-        return row[LANGS.index(self.lang)] or row[0]
+        return (row[LANGS.index(self.lang)] or row[0]).replace("{routes}", N_ROUTES)
 
     def pick(self, row: tuple) -> str:
         """Lấy phần tử theo ngôn ngữ từ bộ (vi, en, ru)."""
-        return row[LANGS.index(self.lang)] or row[0]
+        return (row[LANGS.index(self.lang)] or row[0]).replace("{routes}", N_ROUTES)
+
+    def meta(self) -> tuple[str, str, str]:
+        """(tiêu đề, mô tả, ảnh chia sẻ) của trang."""
+        if self.page.startswith("tuyen/"):
+            v = self.route_vars(self.item)
+            return self.fmt("rt_meta_t", a=v["a"], b=v["b"], p=v["p"]), self.fmt("rt_meta_d", **v), self.item["photo"]
+        if self.page.startswith("cam-nang/"):
+            return self.pick(self.item["title"]) + " | " + ("Thiên Phú Travel" if self.lang == "vi" else "Thien Phu Travel"), self.pick(self.item["desc"]), self.item["img"]
+        title, desc = (self.pick(x) for x in PAGE_META[self.page])
+        return title, desc, "img/banner.jpg"
 
     # ------------------------------------------------------------ khung trang
     def head(self) -> str:
-        title, desc = (self.pick(x) for x in PAGE_META[self.page])
+        title, desc, image = self.meta()
         canonical = SITE + (url(self.lang, self.page) if self.lang != "vi" or self.page != "index" else "/")
         alts = "".join(
             f'<link rel="alternate" hreflang="{lg}" href="{SITE}{url(lg, self.page) if (lg != "vi" or self.page != "index") else "/"}">\n'
@@ -138,10 +172,10 @@ class Page:
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#0B2A5B">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if self.page.startswith("cam-nang/") else "website"}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/img/banner.jpg">
+<meta property="og:image" content="{SITE}/{image}">
 <meta property="og:locale" content="{OG_LOCALE[self.lang]}">
 <meta property="og:url" content="{canonical}">
 <link rel="canonical" href="{canonical}">
@@ -152,8 +186,8 @@ class Page:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-{self.jsonld()}</head>
-<body class="page-{self.page}">
+{self.jsonld()}{self.jsonld_more()}</head>
+<body class="page-{self.section}">
 <a class="skip" href="#noi-dung">{self.t("skip")}</a>
 '''
 
@@ -166,7 +200,7 @@ class Page:
             '"name":"Thiên Phú Travel","url":"' + SITE + url(self.lang) + '","foundingDate":"2011",'
             '"areaServed":["Ho Chi Minh City","Mui Ne","Da Lat","Nha Trang","Cam Ranh","Phu Yen","Quy Nhon","Vung Tau","Can Tho"],'
             '"telephone":"+84964559794","email":"' + EMAIL + '","sameAs":["' + FACEBOOK + '"],'
-            '"openingHours":"Mo-Su 00:00-24:00","priceRange":"400.000₫ - 2.800.000₫"}</script>\n'
+            '"openingHours":"Mo-Su 00:00-24:00","priceRange":"400.000₫ - 10.000.000₫"}</script>\n'
         )
 
     def lang_menu(self) -> str:
@@ -183,14 +217,14 @@ class Page:
         )
 
     def nav_links(self) -> str:
-        items = [("index", "nav_home"), ("bang-gia", "nav_prices"), ("dat-xe", "nav_book"), ("gioi-thieu", "nav_about"), ("lien-he", "nav_contact")]
+        items = [("index", "nav_home"), ("tuyen", "nav_routes"), ("bang-gia", "nav_prices"), ("cam-nang", "nav_guides"), ("gioi-thieu", "nav_about"), ("lien-he", "nav_contact")]
         return "".join(
-            f'<li><a href="{url(self.lang, p)}"' + (' aria-current="page"' if p == self.page else "") + f">{self.t(k)}</a></li>"
+            f'<li><a href="{url(self.lang, p)}"' + (' aria-current="page"' if p == self.section else "") + f">{self.t(k)}</a></li>"
             for p, k in items
         )
 
     def book_href(self) -> str:
-        return "#dat-xe" if self.page in ("index", "dat-xe") else url(self.lang, "index", "dat-xe")
+        return "#dat-xe" if self.page in ("index", "dat-xe") else "#dong-xe" if self.page.startswith("tuyen/") else url(self.lang, "index", "dat-xe")
 
     def header(self) -> str:
         return f'''<header class="hdr" id="hdr">
@@ -230,6 +264,7 @@ class Page:
   <div class="ftr__base"><div class="wrap">© {year} Thiên Phú Travel. {self.t("ftr_rights")}</div></div>
 </footer>
 
+{self.book_modal()}
 <div class="fab" aria-label="{self.t("quick_contact")}">
   <a class="fab__btn fab__btn--zalo" href="{ZALO}" target="_blank" rel="noopener" aria-label="Zalo">{icon("zalo")}</a>
   <a class="fab__btn fab__btn--wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{icon("wa")}</a>
@@ -246,6 +281,7 @@ class Page:
 <script src="/js/track.js"></script>
 <script src="/js/mail.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/booking.js"></script>
 </body>
 </html>
 '''
@@ -254,6 +290,9 @@ class Page:
         return ZALO if self.lang == "vi" else WA
 
     # ------------------------------------------------------------ khối dùng chung
+    def title_raw(self, html_title: str, tag: str = "h2") -> str:
+        return f'<div class="sec__head"><div><{tag} class="sec__title">{html_title}</{tag}></div></div>'
+
     def title(self, key: str, sub_key: str | None = None, tag: str = "h2", extra: str = "") -> str:
         sub = f'<p class="sec__sub">{self.t(sub_key)}</p>' if sub_key else ""
         return f'<div class="sec__head"><div><{tag} class="sec__title">{self.t(key)}</{tag}>{sub}</div>{extra}</div>'
@@ -278,7 +317,6 @@ class Page:
         bags = "".join(
             f'<option value="{n}"' + (" selected" if n == 2 else "") + f">{self.bags_label(n)}</option>" for n in range(0, 21)
         )
-        primary, alt1 = ("zalo", "whatsapp") if self.lang == "vi" else ("whatsapp", "zalo")
         return f'''
     <div class="qbook" id="dat-xe">
       <form class="qbook__form" id="bookForm" novalidate aria-label="{t("form_label")}">
@@ -297,26 +335,7 @@ class Page:
           <div class="qf">{icon("users")}<label for="bPax">{t("f_pax")}</label><select id="bPax" name="pax">{pax}</select></div>
           <div class="qf">{icon("bag")}<label for="bBags">{t("f_bags")}</label><select id="bBags" name="bags">{bags}</select></div>
         </div>
-        <button class="btn btn--sun btn--lg btn--block" type="button" id="bShow">{icon("search")}{t("show_cars")}</button>
-
-        <div class="qbook__step2" id="bStep2" hidden>
-          <fieldset class="qbook__cars"><legend>{t("pick_car")}</legend><div id="bCars"></div></fieldset>
-          <p class="qbook__note" id="bNoteTrip"></p>
-          <div class="qbook__grid">
-            <div class="qf">{icon("user")}<label for="bName">{t("f_name")}</label><input id="bName" name="name" type="text" autocomplete="name" placeholder="{t("ph_name")}" required></div>
-            <div class="qf">{icon("phone")}<label for="bPhone">{t("f_phone")}</label><input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{t("ph_phone")}" required></div>
-            <p class="field__err" data-err="name"></p>
-            <p class="field__err" data-err="phone"></p>
-            <div class="qf qf--full">{icon("doc")}<label for="bNote">{t("f_note")}</label><input id="bNote" name="note" type="text" placeholder="{t("ph_note")}"></div>
-          </div>
-          <button class="btn btn--sun btn--lg btn--block" type="submit" data-via="{primary}">{icon("wa" if primary == "whatsapp" else "zalo")}{t("send_" + primary)}</button>
-          <div class="qbook__alt">
-            <button class="qbook__link" type="submit" data-via="{alt1}">{t("send_" + alt1)}</button>
-            <button class="qbook__link" type="submit" data-via="email">{t("send_email")}</button>
-          </div>
-          <p class="qbook__ok" id="bookOk" role="status" hidden></p>
-          <p class="qbook__privacy">{t("privacy")}</p>
-        </div>
+        <button class="btn btn--sun btn--lg btn--block" type="submit" id="bShow">{icon("search")}{t("show_cars")}</button>
       </form>
       <ol class="qbook__steps" aria-label="{t("steps_label")}">
         <li>{icon("pin")}<b>1</b>{t("step1")}</li>
@@ -330,7 +349,7 @@ class Page:
             return f"{n} khách"
         if self.lang == "en":
             return f"{n} passenger" + ("" if n == 1 else "s")
-        return f"{n} " + ("пассажир" if n == 1 else "пассажира" if n < 5 else "пассажиров")
+        return f"{n} " + ru_plural(n, "пассажир", "пассажира", "пассажиров")
 
     def bags_label(self, n: int) -> str:
         if n == 0:
@@ -339,7 +358,7 @@ class Page:
             return f"{n} vali"
         if self.lang == "en":
             return f"{n} suitcase" + ("" if n == 1 else "s")
-        return f"{n} " + ("чемодан" if n == 1 else "чемодана" if n < 5 else "чемоданов")
+        return f"{n} " + ru_plural(n, "чемодан", "чемодана", "чемоданов")
 
     def popular(self) -> str:
         extra = f'<a class="sec__more" href="{url(self.lang, "bang-gia")}">{self.t("see_all")}{icon("arrow", "ic ic--sm")}</a>'
@@ -352,15 +371,16 @@ class Page:
 </section>
 '''
 
-    def cars(self) -> str:
+    def cars(self, route_id: str = "") -> str:
         perks = "".join(f"<li>{icon(i)}{self.t(k)}</li>" for i, k in (("snow", "am_ac"), ("drop", "am_water"), ("spark", "am_clean"), ("wrench", "am_care")))
         return f'''
 <section class="sec sec--soft" id="dong-xe">
   <div class="wrap">
     {self.title("cars_title", "cars_sub")}
     <ul class="perks">{perks}</ul>
-    <p class="hint">{self.t("cars_hint")}</p>
-    <div class="cars" id="carGrid"></div>
+    <p class="hint" id="carHint"{" hidden" if route_id else ""}>{self.t("cars_hint")}</p>
+    <div id="carFor"></div>
+    <div class="cars" id="carGrid"{f' data-route="{route_id}"' if route_id else ""}></div>
   </div>
 </section>
 '''
@@ -514,7 +534,8 @@ class Page:
   </div>
 </section>
 '''
-        return hero + self.popular() + self.cars() + self.prices() + self.why() + self.reviews() + self.gallery() + self.faq() + self.contact()
+        return (hero + self.popular() + self.cars() + self.prices() + self.why() + self.reviews() + self.gallery() + self.faq()
+                + self.explore(soft=True) + self.guides_teaser() + self.contact())
 
     def page_bang_gia(self) -> str:
         t = self.t
@@ -544,7 +565,7 @@ class Page:
   <div class="wrap">{self.book_form()}
   </div>
 </section>
-''' + self.why(soft=True) + self.faq() + self.contact()
+''' + self.cars() + self.why() + self.faq() + self.contact()
 
     def page_gioi_thieu(self) -> str:
         values = "".join(
@@ -559,7 +580,7 @@ class Page:
       <p>{self.t("gt_story_2")}</p>
       <ul class="stats">
         <li><b>15+</b><span>{self.t("stat_years")}</span></li>
-        <li><b>18</b><span>{self.t("stat_routes")}</span></li>
+        <li><b>{N_ROUTES}</b><span>{self.t("stat_routes")}</span></li>
         <li><b>4</b><span>{self.t("stat_cars")}</span></li>
         <li><b>24/7</b><span>{self.t("stat_support")}</span></li>
       </ul>
@@ -590,19 +611,30 @@ class Page:
 ''' + self.faq()
 
     def render(self) -> str:
-        body = getattr(self, "page_" + self.page.replace("-", "_"))()
+        if self.page.startswith("tuyen/"):
+            body = self.page_route()
+        elif self.page.startswith("cam-nang/"):
+            body = self.page_guide()
+        else:
+            body = getattr(self, "page_" + self.page.replace("-", "_"))()
         return self.head() + self.header() + body + self.footer()
 
 
 def out_path(lang: str, page: str) -> pathlib.Path:
+    """Tệp ra: /tuyen → tuyen/index.html (Vercel phục vụ /tuyen), /tuyen/abc → tuyen/abc.html."""
     folder = ROOT if lang == "vi" else ROOT / lang
-    folder.mkdir(exist_ok=True)
-    return folder / f"{page}.html"
+    target = folder / page / "index.html" if page in ("tuyen", "cam-nang") else folder / f"{page}.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def all_pages() -> list[tuple[str, dict | None]]:
+    return [(p, None) for p in PAGES] + list(dynamic_pages())
 
 
 def sitemap() -> str:
     rows = []
-    for page in PAGES:
+    for page, _ in all_pages():
         for lang in LANGS:
             loc = SITE + (url(lang, page) if lang != "vi" or page != "index" else "/")
             alts = "".join(
@@ -619,11 +651,12 @@ def sitemap() -> str:
 
 
 def main() -> None:
+    pages = all_pages()
     for lang in LANGS:
-        for page in PAGES:
-            out_path(lang, page).write_text(Page(lang, page).render(), encoding="utf-8")
+        for page, item in pages:
+            out_path(lang, page).write_text(Page(lang, page, item).render(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
-    print(f"Đã dựng {len(LANGS) * len(PAGES)} trang và sitemap.xml")
+    print(f"Đã dựng {len(LANGS) * len(pages)} trang và sitemap.xml")
 
 
 if __name__ == "__main__":
