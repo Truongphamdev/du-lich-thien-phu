@@ -35,42 +35,44 @@ window.TP_CONTENT = {
   cars: [
     { id: "4", seats: 4, pax: 4, photo: "img/p/c-4.jpg" },
     { id: "7", seats: 7, pax: 7, photo: "img/p/c-7.jpg" },
-    { id: "16", seats: 16, pax: 14, photo: "img/p/c-16.jpg" }
+    { id: "16", seats: 16, pax: 16, photo: "img/p/c-16.jpg" },
+    { id: "9", seats: 9, pax: 9, photo: "img/p/c-9.jpg" }
   ],
 
   /* 4 tuyến hiện ở mục "Tuyến xe phổ biến" trang chủ, theo thứ tự này. */
   popular: ["cxr-nt", "dl-nt", "hcm-dl", "hcm-mn"],
 
-  /* Tuyến đường & giá trọn xe (VND), cập nhật 12/2026 theo bảng giá chủ xe.
+  /* Tuyến đường & giá trọn xe một chiều (VND), 12/2026 theo bảng giá web mẫu khách chọn.
+     price: { 4: xe 4 chỗ, 7: xe 7 chỗ, 16: xe 16 chỗ, 9: Limousine 9 chỗ }; thiếu loại nào là báo giá riêng.
      km/hours: ước tính. Mọi tuyến chạy hai chiều, cùng giá.  */
   routes: [
-    { id: "hcm-mn", from: "TP. Hồ Chí Minh", to: "Mũi Né", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/p/hcm-muine.jpg",
+    { id: "hcm-mn", from: "TP. Hồ Chí Minh", to: "Mũi Né", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/hcm-muine.jpg",
       note: "Cao tốc Dầu Giây – Phan Thiết, đón tận nhà hoặc sân bay Tân Sơn Nhất." },
-    { id: "hcm-dl", from: "TP. Hồ Chí Minh", to: "Đà Lạt", km: "300-310 km", hours: "≈ 6,5 giờ", price: { 4: 2400000, 7: 2500000 }, photo: "img/p/hcm-dalat.jpg",
+    { id: "hcm-dl", from: "TP. Hồ Chí Minh", to: "Đà Lạt", km: "300-310 km", hours: "≈ 6,5 giờ", price: { 4: 2400000, 7: 2500000, 16: 4500000, 9: 6000000 }, photo: "img/p/hcm-dalat.jpg",
       note: "Qua đèo Bảo Lộc hoặc cao tốc mới, dừng nghỉ giữa chặng theo ý bạn." },
-    { id: "hcm-vt", from: "TP. Hồ Chí Minh", to: "Vũng Tàu", km: "95-110 km", hours: "≈ 2 giờ", price: { 4: 900000, 7: 1000000 }, photo: "img/p/hcm-vungtau.jpg",
+    { id: "hcm-vt", from: "TP. Hồ Chí Minh", to: "Vũng Tàu", km: "95-110 km", hours: "≈ 2 giờ", price: { 4: 900000, 7: 1000000, 16: 2200000, 9: 2500000 }, photo: "img/p/hcm-vungtau.jpg",
       note: "Cao tốc Biên Hòa – Vũng Tàu, đi sáng tới nơi kịp tắm biển." },
-    { id: "hcm-nt", from: "TP. Hồ Chí Minh", to: "Nha Trang", km: "420-440 km", hours: "≈ 7 giờ", price: { 4: 2500000, 7: 2700000 }, photo: "img/p/hcm-nhatrang.jpg",
+    { id: "hcm-nt", from: "TP. Hồ Chí Minh", to: "Nha Trang", km: "420-440 km", hours: "≈ 7 giờ", price: { 4: 2700000, 7: 2800000, 16: 4500000, 9: 6000000 }, photo: "img/p/hcm-nhatrang.jpg",
       note: "Chạy cao tốc suốt tuyến, khởi hành sớm hoặc chạy đêm theo yêu cầu." },
-    { id: "hcm-cxr", from: "TP. Hồ Chí Minh", to: "Sân bay Cam Ranh", km: "390-410 km", hours: "≈ 6,5 giờ", price: { 4: 2700000, 7: 2800000 }, photo: "img/p/hcm-sbcr.jpg",
+    { id: "hcm-cxr", from: "TP. Hồ Chí Minh", to: "Sân bay Cam Ranh", km: "390-410 km", hours: "≈ 6,5 giờ", price: { 4: 2700000, 7: 2800000, 16: 4500000, 9: 6000000 }, photo: "img/p/hcm-sbcr.jpg",
       note: "Đưa thẳng ra sân bay Cam Ranh, canh giờ bay cho bạn." },
-    { id: "hcm-ct", from: "TP. Hồ Chí Minh", to: "Cần Thơ", km: "160-170 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/p/hcm-cantho.jpg",
+    { id: "hcm-ct", from: "TP. Hồ Chí Minh", to: "Cần Thơ", km: "160-170 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/hcm-cantho.jpg",
       note: "Cao tốc Trung Lương – Mỹ Thuận, về miền Tây trong buổi sáng." },
-    { id: "cxr-nt", from: "Sân bay Cam Ranh", to: "Nha Trang", km: "35 km", hours: "≈ 45 phút", price: { 4: 400000, 7: 450000 }, photo: "img/p/sbcr-nhatrang.jpg",
+    { id: "cxr-nt", from: "Sân bay Cam Ranh", to: "Nha Trang", km: "35 km", hours: "≈ 45 phút", price: { 4: 400000, 7: 450000, 16: 900000, 9: 1200000 }, photo: "img/p/sbcr-nhatrang.jpg",
       note: "Đón trả tận cổng, canh giờ bay. Máy bay trễ vẫn chờ." },
-    { id: "cxr-dl", from: "Sân bay Cam Ranh", to: "Đà Lạt", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/p/sbcr-dalat.jpg",
+    { id: "cxr-dl", from: "Sân bay Cam Ranh", to: "Đà Lạt", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000, 16: 2100000, 9: 2600000 }, photo: "img/p/sbcr-dalat.jpg",
       note: "Đón ngay cổng ra sân bay, lên thẳng Đà Lạt, không cần vào Nha Trang." },
-    { id: "cxr-mn", from: "Sân bay Cam Ranh", to: "Mũi Né", km: "200-220 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/p/sbcr-muine.jpg",
+    { id: "cxr-mn", from: "Sân bay Cam Ranh", to: "Mũi Né", km: "200-220 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/sbcr-muine.jpg",
       note: "Xuống máy bay đi thẳng Mũi Né theo cao tốc ven biển." },
-    { id: "mn-dl", from: "Mũi Né", to: "Đà Lạt", km: "150-170 km", hours: "≈ 4 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/p/muine-dalat.jpg",
+    { id: "mn-dl", from: "Mũi Né", to: "Đà Lạt", km: "150-170 km", hours: "≈ 4 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/muine-dalat.jpg",
       note: "Từ biển lên cao nguyên qua đèo Đại Ninh." },
-    { id: "mn-vt", from: "Mũi Né", to: "Vũng Tàu", km: "160-180 km", hours: "≈ 3 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/p/muine-vungtau.jpg",
+    { id: "mn-vt", from: "Mũi Né", to: "Vũng Tàu", km: "160-180 km", hours: "≈ 3 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/muine-vungtau.jpg",
       note: "Đường biển Hồ Tràm – Long Hải, ghé Bàu Trắng nếu muốn." },
-    { id: "mn-cr", from: "Mũi Né", to: "Cam Ranh", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000 }, photo: "img/p/muine-camranh.jpg",
+    { id: "mn-cr", from: "Mũi Né", to: "Cam Ranh", km: "190-210 km", hours: "≈ 3,5 giờ", price: { 4: 1400000, 7: 1500000, 16: 2500000, 9: 3000000 }, photo: "img/p/muine-camranh.jpg",
       note: "Cao tốc qua Phan Rang, có thể ghé Vĩnh Hy dọc đường." },
-    { id: "dl-cr", from: "Đà Lạt", to: "Cam Ranh", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/p/dalat-camranh.jpg",
+    { id: "dl-cr", from: "Đà Lạt", to: "Cam Ranh", km: "150-160 km", hours: "≈ 3,5 giờ", price: { 4: 1000000, 7: 1100000, 16: 2100000, 9: 2600000 }, photo: "img/p/dalat-camranh.jpg",
       note: "Xuống đèo Khánh Lê, tới Bãi Dài, Bình Ba và các resort Cam Ranh." },
-    { id: "dl-nt", from: "Đà Lạt", to: "Nha Trang", km: "140-150 km", hours: "≈ 3,5 giờ", price: { 4: 900000, 7: 1000000 }, photo: "img/p/dalat-nhatrang.jpg",
+    { id: "dl-nt", from: "Đà Lạt", to: "Nha Trang", km: "140-150 km", hours: "≈ 3,5 giờ", price: { 4: 900000, 7: 1000000, 16: 2000000, 9: 2400000 }, photo: "img/p/dalat-nhatrang.jpg",
       note: "Đường đèo Khánh Lê, tài xế quen tay, chạy hai chiều mỗi ngày." },
     { id: "nt-py", from: "Nha Trang", to: "Phú Yên", km: "100-120 km", hours: "≈ 2,5 giờ", price: { 4: 1000000, 7: 1100000 }, photo: "img/p/nhatrang-phuyen.jpg",
       note: "Qua đèo Cả, ghé Đại Lãnh, Gành Đá Đĩa, tháp Nhạn Tuy Hòa." },

@@ -273,10 +273,10 @@ class Page:
     def book_form(self) -> str:
         t = self.t
         pax = "".join(
-            f'<option value="{n}"' + (" selected" if n == 4 else "") + f">{self.pax_label(n)}</option>" for n in range(1, 8)
-        ) + f'<option value="10">{t("pax_group")}</option>'
+            f'<option value="{n}"' + (" selected" if n == 4 else "") + f">{self.pax_label(n)}</option>" for n in range(1, 17)
+        )
         bags = "".join(
-            f'<option value="{n}"' + (" selected" if n == 2 else "") + f">{self.bags_label(n)}</option>" for n in range(0, 6)
+            f'<option value="{n}"' + (" selected" if n == 2 else "") + f">{self.bags_label(n)}</option>" for n in range(0, 21)
         )
         primary, alt1 = ("zalo", "whatsapp") if self.lang == "vi" else ("whatsapp", "zalo")
         return f'''
@@ -335,13 +335,11 @@ class Page:
     def bags_label(self, n: int) -> str:
         if n == 0:
             return self.t("bags_none")
-        if n == 5:
-            return self.t("bags_many")
         if self.lang == "vi":
             return f"{n} vali"
         if self.lang == "en":
             return f"{n} suitcase" + ("" if n == 1 else "s")
-        return f"{n} " + ("чемодан" if n == 1 else "чемодана")
+        return f"{n} " + ("чемодан" if n == 1 else "чемодана" if n < 5 else "чемоданов")
 
     def popular(self) -> str:
         extra = f'<a class="sec__more" href="{url(self.lang, "bang-gia")}">{self.t("see_all")}{icon("arrow", "ic ic--sm")}</a>'
@@ -377,7 +375,7 @@ class Page:
     <div class="ptable">
       <table>
         <caption class="sr-only">{t("price_caption")}</caption>
-        <thead><tr><th scope="col">{t("th_route")}</th><th scope="col">{t("th_dist")}</th><th scope="col" class="num">{t("th_4")}</th><th scope="col" class="num">{t("th_7")}</th><th scope="col"><span class="sr-only">{t("th_act")}</span></th></tr></thead>
+        <thead><tr><th scope="col">{t("th_route")}</th><th scope="col">{t("th_dist")}</th><th scope="col" class="num">{t("th_4")}</th><th scope="col" class="num">{t("th_7")}</th><th scope="col" class="num">{t("th_16")}</th><th scope="col" class="num">{t("th_9")}</th><th scope="col"><span class="sr-only">{t("th_act")}</span></th></tr></thead>
         <tbody id="priceBody"></tbody>
       </table>
     </div>
@@ -562,7 +560,7 @@ class Page:
       <ul class="stats">
         <li><b>15+</b><span>{self.t("stat_years")}</span></li>
         <li><b>18</b><span>{self.t("stat_routes")}</span></li>
-        <li><b>3</b><span>{self.t("stat_cars")}</span></li>
+        <li><b>4</b><span>{self.t("stat_cars")}</span></li>
         <li><b>24/7</b><span>{self.t("stat_support")}</span></li>
       </ul>
     </div>

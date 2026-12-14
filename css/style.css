@@ -140,6 +140,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .qcar__name small { display: block; font: 500 12px var(--body); color: var(--mute); }
 .qcar__price { font: 800 16px var(--head); color: var(--blue); }
 .qcar input:checked + .qcar__box { border-color: var(--blue); background: var(--blue-soft); }
+.qcar.is-off { cursor: not-allowed; opacity: .5; }
+.qcar.is-off .qcar__price { font-size: 13px; color: var(--mute); }
 .qcar input:focus-visible + .qcar__box { outline: 3px solid var(--sun); outline-offset: 2px; }
 .qbook__note { margin: 10px 0 12px; font-size: 14px; color: var(--mute); }
 .qbook__alt { display: flex; justify-content: center; gap: 22px; margin-top: 10px; }
@@ -204,10 +206,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ptable tbody tr:hover { background: var(--blue-soft); }
 .ptable .num { text-align: right; white-space: nowrap; }
 .ptable td.num { font: 800 16px var(--head); color: var(--navy); }
+.ptable td.num small { font: 500 13px var(--body); color: var(--mute); }
 .ptable td:first-child b { display: block; font: 700 15px var(--head); color: var(--navy); }
 .ptable td small { color: var(--mute); font-size: 13px; }
 .ptable td:last-child { text-align: right; width: 1%; }
 .ptable .btn { white-space: nowrap; }
+.ptable td:nth-child(2) { font-size: 14px; color: var(--mute); }
 .ptable__note { margin-top: 14px; font-size: 14px; color: var(--mute); }
 
 /* ---------------------------------------------------------------- vì sao chọn, dịch vụ */
@@ -347,6 +351,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .values { grid-template-columns: repeat(3, 1fr); }
 }
 
+@media (max-width: 1080px) {
+  /* Bảng giá thành thẻ trên máy tính bảng và điện thoại (6 cột không đủ chỗ) */
+  .ptable thead { display: none; }
+  .ptable table, .ptable tbody, .ptable tr, .ptable td { display: block; }
+  .ptable tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 6px 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .ptable td { padding: 0; border: 0; }
+  .ptable td:first-child { grid-column: 1 / -1; }
+  .ptable td:nth-child(2) { grid-column: 1 / -1; font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+  .ptable .num { text-align: left; }
+  .ptable td.num::before { content: attr(data-label); display: block; font: 600 12px var(--body); color: var(--mute); }
+  .ptable td:last-child { grid-column: 1 / -1; width: auto; margin-top: 4px; }
+  .ptable td:last-child .btn { width: 100%; min-height: 40px; }
+
 /* ---------------------------------------------------------------- điện thoại */
 @media (max-width: 720px) {
   body { padding-bottom: 64px; }
@@ -397,25 +414,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   html[lang="vi"] .mbar__chat .ic { color: var(--zalo); }
   .mbar__book { background: var(--sun); }
   .mbar__call .ic { color: var(--blue); }
+  .ptable tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  /* Bảng giá thành thẻ trên điện thoại */
-  .ptable thead { display: none; }
-  .ptable table, .ptable tbody, .ptable tr, .ptable td { display: block; }
-  .ptable tr { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 2px 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
-  .ptable td { padding: 0; border: 0; }
-  .ptable td:first-child { grid-column: 1 / -1; }
-  .ptable td:nth-child(2) { grid-column: 1 / -1; font-size: 13px; color: var(--mute); margin-bottom: 6px; }
-  .ptable .num { text-align: left; }
-  .ptable td.num::before { content: attr(data-label); display: block; font: 600 12px var(--body); color: var(--mute); }
-  .ptable td:last-child { width: auto; }
+}
 }
 
 /* Điện thoại nhỏ (320–380px): nút đặt xe trong bảng giá xuống dòng riêng */
 @media (max-width: 380px) {
-  .ptable tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .ptable td.num { font-size: 15px; }
-  .ptable td:last-child { grid-column: 1 / -1; margin-top: 8px; }
-  .ptable td:last-child .btn { width: 100%; }
   #dich-vu .why { grid-template-columns: 1fr; }
   .help__btns { grid-template-columns: 1fr; }
 }

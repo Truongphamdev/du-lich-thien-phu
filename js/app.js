@@ -55,10 +55,11 @@
     })[0] || null;
   }
 
-  /** Giá niêm yết của chuyến (chỉ một chiều, xe 4 hoặc 7 chỗ); không có thì 0. */
+  /** Giá niêm yết của chuyến; khứ hồi = giá một chiều × 2 (như web mẫu). Không có giá thì 0. */
   function listedPrice(d) {
     var r = matchRoute(d.from, d.to);
-    return r && d.trip === "1c" && r.price[d.car] ? r.price[d.car] : 0;
+    var one = r && r.price[d.car] ? r.price[d.car] : 0;
+    return d.trip === "kh" ? one * 2 : one;
   }
 
   /** Giá thấp nhất của một loại xe trên mọi tuyến; xe không có giá niêm yết thì 0. */
@@ -112,7 +113,9 @@
       return "<tr><td><b>" + esc(I.place(r.from, true)) + " ⇄ " + esc(I.place(r.to, true)) + "</b></td>" +
         "<td>" + esc(I.km(r.km)) + " · " + esc(I.duration(r.hours)) + "</td>" +
         '<td class="num" data-label="' + esc(carName("4")) + '">' + I.money(r.price[4]) + "</td>" +
-        '<td class="num" data-label="' + esc(carName("7")) + '">' + I.money(r.price[7]) + "</td>" +
+        C.cars.slice(1).map(function (c) {
+          return '<td class="num" data-label="' + esc(carName(c.id)) + '">' + (r.price[c.id] ? I.money(r.price[c.id]) : '<small>' + t("on_request") + "</small>") + "</td>";
+        }).join("") +
         '<td><button type="button" class="btn btn--sun btn--sm" data-route="' + esc(r.id) + '">' + t("book") + "</button></td></tr>";
     }).join("");
   }
@@ -149,9 +152,13 @@
     var host = $("#bCars"), form = $("#bookForm"); if (!host || !form) { return; }
     var d = formData(form);
     var r = matchRoute(d.from, d.to);
+    var pax = parseInt(d.pax, 10) || 1;
+    if (findCar(d.car).pax < pax) { d.car = carForPax(pax); }
     host.innerHTML = C.cars.map(function (c) {
-      var price = r && r.price[c.id] ? I.money(r.price[c.id]) : t("on_request");
-      return '<label class="qcar"><input type="radio" name="car" value="' + esc(c.id) + '"' + (c.id === d.car ? " checked" : "") + ">" +
+      var fits = c.pax >= pax;
+      var one = r && r.price[c.id];
+      var price = !fits ? t("too_small", { n: pax }) : one ? I.money(d.trip === "kh" ? one * 2 : one) : t("on_request");
+      return '<label class="qcar' + (fits ? "" : " is-off") + '"><input type="radio" name="car" value="' + esc(c.id) + '"' + (c.id === d.car ? " checked" : "") + (fits ? "" : " disabled") + ">" +
         '<span class="qcar__box"><img src="/' + esc(c.photo) + '" alt="" width="84" height="56">' +
         '<span class="qcar__name">' + esc(carName(c.id)) + "<small>" + esc(t("max_pax", { n: c.pax })) + ", " + esc(t("bags_" + c.id)) + "</small></span>" +
         '<b class="qcar__price">' + price + "</b></span></label>";
@@ -160,12 +167,13 @@
     if (note) { note.textContent = !r ? t("note_noroute") : d.trip === "kh" ? t("note_kh") : t("note_ok"); }
   }
 
+  /** Chọn loại xe; xe không đủ chỗ cho số khách đang chọn thì hạ số khách về sức chứa của xe. */
   function setCar(id) {
-    var radio = $('#bCars input[value="' + id + '"]');
-    if (radio) { radio.checked = true; return; }
-    var pax = $("#bPax");
-    if (pax) { pax.value = id === "16" ? "10" : String(findCar(id).pax); }
+    var pax = $("#bPax"), car = findCar(id);
+    if (pax && (parseInt(pax.value, 10) || 1) > car.pax) { pax.value = String(car.pax); }
     renderCarChoices();
+    var radio = $('#bCars input[value="' + id + '"]');
+    if (radio) { radio.checked = true; }
   }
 
   function setErr(form, name, msg) {
@@ -214,10 +222,8 @@
     $("#dat-xe").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function paxText(p, forceVi) { return p === "10" ? (forceVi ? "8 – 14 khách" : t("pax_n", { n: "8–14" })) : t("pax_n", { n: p }, forceVi); }
-  function bagsText(b, forceVi) {
-    return b === "0" ? t("bags_none", null, forceVi) : b === "5" ? t("bags_many", null, forceVi) : t("bags_n", { n: b }, forceVi);
-  }
+  function paxText(p, forceVi) { return t("pax_n", { n: p }, forceVi); }
+  function bagsText(b, forceVi) { return b === "0" ? t("bags_none", null, forceVi) : t("bags_n", { n: b }, forceVi); }
 
   /** Tin nhắn đặt xe. `forceVi`: bản tiếng Việt để chủ xe đọc. */
   function compose(d, forceVi) {
