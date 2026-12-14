@@ -1,68 +1,49 @@
 /* ==========================================================================
-   app.js — Thiên Phú Travel. Đọc dữ liệu từ content.js, dựng các khối
-   động (xe, điểm đến, bảng giá, giá trị, đánh giá, hỏi đáp) và xử lý
-   ô báo giá tức thì + form yêu cầu báo giá.
+   app.js — Thiên Phú Travel. Vẽ các khối lấy dữ liệu từ content.js (thẻ tuyến,
+   thẻ xe, bảng giá), xử lý form đặt xe 2 bước, menu, chọn ngôn ngữ, lọc ảnh.
+   Chữ theo ngôn ngữ lấy từ i18n.js (window.TP_I18N).
    ========================================================================== */
 (function () {
   "use strict";
   var C = window.TP_CONTENT;
-  if (!C) { return; }
+  var I = window.TP_I18N;
+  if (!C || !I) { return; }
+  var t = I.t;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /** Định dạng số VND kiểu 1.100.000 ₫ */
-  function vnd(n) { return n.toLocaleString("vi-VN") + " ₫"; }
+  var OTHER_PLACE = "Nơi khác";
+  var TRIPS = { "1c": "trip_1c", "kh": "trip_kh" };
+  var ICON_CLOCK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.5 2.1-1 1.7L11 13.5V6h2v6.4Z" fill="currentColor"/></svg>';
+  var ICON_TAG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 3h8v8l-9 9-8-8Zm13-5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" fill="currentColor"/></svg>';
+  var ICON_USERS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.3 0-7 1.7-7 4.5V20h14v-2.5C16 14.7 12.3 13 9 13Zm7.5-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-.6 0-1.2.1-1.8.2 1.4 1 2.3 2.4 2.3 4.3V20h5v-2.5c0-2.6-2.9-4.5-5.5-4.5Z" fill="currentColor"/></svg>';
+  var ICON_BAG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3V3a1 1 0 0 1 1-1Zm1 2v2h4V4h-4Z" fill="currentColor"/></svg>';
+  var ICON_ARROW = '<svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  /** Thoát ký tự HTML trước khi chèn chuỗi vào innerHTML */
+  /** Thoát ký tự HTML trước khi chèn chuỗi vào innerHTML. */
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
 
-  /** Thẻ <img>: ưu tiên ảnh JPG, lỗi thì tự chuyển sang SVG tạm. */
-  function photoTag(item, alt, w, h) {
-    var fallback = item.img
-      ? ' data-fallback="' + esc(item.img) + '" onerror="this.onerror=null;this.src=this.dataset.fallback"'
-      : ' onerror="this.remove()"';
-    return '<img src="' + esc(item.photo || item.img) + '" alt="' + alt + '" width="' + w + '" height="' + h + '"' + fallback + '>';
-  }
-
-  /** Tham số trên URL, ví dụ dat-xe.html?tuyen=nt-dl&xe=7 */
+  /** Tham số trên URL, ví dụ /dat-xe?tuyen=dl-nt&xe=7 */
   function urlParam(name) {
     try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; }
   }
 
-  function findRoute(id) {
-    return C.routes.filter(function (r) { return r.id === id; })[0] || C.routes[0];
-  }
+  function findRoute(id) { return C.routes.filter(function (r) { return r.id === id; })[0] || null; }
+  function findCar(id) { return C.cars.filter(function (c) { return c.id === id; })[0] || C.cars[0]; }
 
-  var TRIP_LABEL = { "1c": "một chiều", "kh": "khứ hồi", "nn": "nhiều ngày, xe ở lại phục vụ" };
+  /** Tên loại xe theo ngôn ngữ; `forceVi` để ghép tin nhắn tiếng Việt cho chủ xe. */
+  function carName(id, forceVi) { return t("car_" + id, null, forceVi); }
 
-  var HOME = "Nha Trang";
-  var OTHER_PLACE = "Nơi khác";
-
-  /** Điểm đi của tuyến (mặc định Nha Trang). */
-  function routeFrom(r) { return r.from || HOME; }
-
-  /** Tên ngắn cho bảng giá, thẻ tuyến: "TP. Hồ Chí Minh" thành "TP.HCM". */
-  function shortPlace(p) { return p === "TP. Hồ Chí Minh" ? "TP.HCM" : p; }
-
-  /** Tên tuyến hai chiều cho bảng giá và ô chọn: "Đà Lạt ⇔ Nha Trang". */
-  function routeLabel(r) { return shortPlace(routeFrom(r)) + " ⇔ " + shortPlace(r.to); }
-
-  /** Tên trên thẻ điểm đến: tuyến từ Nha Trang chỉ ghi nơi đến. */
-  function cardLabel(r) { return r.from ? routeLabel(r) : r.to; }
-
-  /** Tên đầy đủ để ghép câu: "Nha Trang đi Đà Lạt", "Sân bay Cam Ranh đi Đà Lạt". */
-  function routeFull(r) { return routeFrom(r) + " đi " + r.to; }
-
-  /** Danh sách địa điểm cho ô Điểm đi / Điểm đến, theo thứ tự xuất hiện trong bảng tuyến. */
+  /** Danh sách địa điểm cho ô Điểm đón / Điểm trả, theo thứ tự xuất hiện trong bảng tuyến. */
   function places() {
     var seen = {}, out = [];
     C.routes.forEach(function (r) {
-      [routeFrom(r), r.to].forEach(function (p) { if (!seen[p]) { seen[p] = true; out.push(p); } });
+      [r.from, r.to].forEach(function (p) { if (!seen[p]) { seen[p] = true; out.push(p); } });
     });
     return out.concat([OTHER_PLACE]);
   }
@@ -70,182 +51,139 @@
   /** Tuyến có giá niêm yết giữa hai điểm, chiều nào cũng được; không có thì null. */
   function matchRoute(from, to) {
     return C.routes.filter(function (r) {
-      var a = routeFrom(r), b = r.to;
-      return (a === from && b === to) || (a === to && b === from);
+      return (r.from === from && r.to === to) || (r.from === to && r.to === from);
     })[0] || null;
   }
 
-  /** Thông tin chuyến khách chọn trong form: tên chuyến và giá niêm yết (nếu có). */
-  function tripInfo(d) {
+  /** Giá niêm yết của chuyến (chỉ một chiều, xe 4 hoặc 7 chỗ); không có thì 0. */
+  function listedPrice(d) {
     var r = matchRoute(d.from, d.to);
-    var isListed = !!r && d.car !== "16" && d.trip === "1c";
-    return {
-      name: d.from + " đi " + d.to,
-      value: isListed ? r.price[d.car] : 0,
-      price: isListed ? vnd(r.price[d.car]) : "báo giá riêng"
-    };
+    return r && d.trip === "1c" && r.price[d.car] ? r.price[d.car] : 0;
   }
 
-  /* ---------------------------------------------------------------- render */
+  /** Giá thấp nhất của một loại xe trên mọi tuyến; xe không có giá niêm yết thì 0. */
+  function cheapest(carId) {
+    return C.routes.reduce(function (m, r) {
+      var p = r.price[carId]; return p && (!m || p < m) ? p : m;
+    }, 0);
+  }
+
+  /* ---------------------------------------------------------------- thẻ tuyến */
+  function routeCard(r) {
+    return '<article class="route">' +
+      '<img src="/' + esc(r.photo) + '" alt="" width="800" height="600" loading="lazy">' +
+      '<div class="route__body"><h3><span>' + esc(I.place(r.from, true)) + '</span><small>' + esc(I.place(r.to, true)) + '</small></h3>' +
+      '<p class="route__meta">' + ICON_CLOCK + esc(I.duration(r.hours)) + ' · ' + esc(I.km(r.km)) + '</p>' +
+      '<p class="route__meta">' + ICON_TAG + t("from") + ' <b>' + I.money(r.price[4]) + '</b></p>' +
+      '<button type="button" class="btn btn--sun btn--sm" data-route="' + esc(r.id) + '">' + t("view_prices") + ICON_ARROW + '</button>' +
+      '</div></article>';
+  }
+
+  function renderRoutes() {
+    $$(".routes").forEach(function (host) {
+      var list = host.getAttribute("data-mode") === "featured"
+        ? (C.popular || []).map(findRoute).filter(Boolean)
+        : C.routes;
+      host.innerHTML = list.map(routeCard).join("");
+    });
+  }
+
+  /* ---------------------------------------------------------------- thẻ xe */
   function renderCars() {
     var host = $("#carGrid"); if (!host) { return; }
     host.innerHTML = C.cars.map(function (c) {
-      var hasPrice = C.routes[0].price[c.id] !== undefined;
-      var cheapest = hasPrice ? C.routes.reduce(function (m, r) { return r.price[c.id] < m.price[c.id] ? r : m; }, C.routes[0]) : null;
-      var from = cheapest
-        ? 'Giá từ <b>' + vnd(cheapest.price[c.id]) + '</b> (' + esc(routeFull(cheapest)) + ')'
-        : 'Giá theo tuyến, <a href="tel:' + esc(C.brand.hotlineTel[1]) + '"><b>gọi để báo giá</b></a>';
-      return '<article class="car bezel rv"><div class="core">' +
-        photoTag(c, esc(c.name), 480, 220) +
-        '<div class="car__body"><h3>' + esc(c.name) + '</h3>' +
-        '<div class="car__spec"><div><b>' + c.pax + ' khách</b>tối đa</div><div><b>' + esc(c.bags) + '</b>hành lý</div></div>' +
-        '<p>' + esc(c.note) + '</p>' +
-        '<p class="car__from">' + from + '</p>' +
-        '</div></div></article>';
+      var low = cheapest(c.id);
+      var seats = c.seats === 4 ? t("seats_4") : t("seats", { n: c.seats });
+      var price = low
+        ? '<p class="car__from">' + t("from") + '</p><p class="car__price">' + I.money(low) + "</p>"
+        : '<p class="car__from">&nbsp;</p><p class="car__price">' + t("ask_quote") + "</p>";
+      return '<article class="car"><div class="car__top"><span class="car__badge">' + esc(carName(c.id)) + '</span>' +
+        '<span class="car__seats">' + ICON_USERS + esc(seats) + "</span></div>" +
+        '<img src="/' + esc(c.photo) + '" alt="' + esc(carName(c.id)) + '" width="800" height="480" loading="lazy">' +
+        '<p class="car__bags">' + ICON_BAG + esc(t("bags_" + c.id)) + "</p>" + price +
+        '<button type="button" class="btn btn--sun" data-car="' + esc(c.id) + '">' + t("select_car") + ICON_ARROW + "</button></article>";
     }).join("");
   }
 
-  function renderGallery() {
-    var host = $("#galleryGrid"); if (!host || !C.gallery) { return; }
-    host.innerHTML = C.gallery.map(function (g) {
-      return '<figure class="shot bezel rv"><img src="' + esc(g.photo) + '" alt="' + esc(g.caption) + '" width="1200" height="675" loading="lazy">' +
-        '<figcaption>' + esc(g.caption) + '</figcaption></figure>';
-    }).join("");
-    /* Thiếu ảnh nào thì bỏ thẻ đó; hết ảnh thì ẩn cả mục. */
-    $$("img", host).forEach(function (img) {
-      img.addEventListener("error", function () {
-        img.closest("figure").remove();
-        if (!host.children.length) { host.closest("section").hidden = true; }
-      });
-    });
-  }
-
-  function renderDests() {
-    var host = $("#destGrid"); if (!host) { return; }
-    host.innerHTML = C.routes.map(function (r) {
-      return '<button type="button" class="dest bezel rv' + (r.featured ? " dest--featured" : "") + '" data-route="' + esc(r.id) + '" aria-label="Xem giá ' + esc(routeFull(r)) + '"><div class="core">' +
-        photoTag(r, "", 400, 280) +
-        '<div class="dest__body"><h3>' + esc(cardLabel(r)) + '</h3>' +
-        '<div class="dest__price"><small>Xe 4 chỗ</small><b>' + vnd(r.price[4]) + '</b></div>' +
-        '<span class="dest__km">' + esc(r.km) + ', ' + esc(r.hours) + '</span>' +
-        '<p class="dest__note">' + esc(r.note) + '</p></div>' +
-        '</div></button>';
-    }).join("");
-    host.addEventListener("click", function (e) {
-      var btn = e.target.closest(".dest"); if (!btn) { return; }
-      var id = btn.getAttribute("data-route");
-      var sel = $("#qRoute"), box = $("#bao-gia");
-      if (!sel || !box) { window.location.href = "dat-xe.html?tuyen=" + encodeURIComponent(id); return; }
-      sel.value = id;
-      updateQuote();
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-      window.setTimeout(function () { sel.focus({ preventScroll: true }); }, 600);
-    });
-  }
-
+  /* ---------------------------------------------------------------- bảng giá */
   function renderPrices() {
     var body = $("#priceBody"); if (!body) { return; }
     body.innerHTML = C.routes.map(function (r) {
-      return "<tr><td>" + esc(routeLabel(r)) + "<small>" + esc(r.hours) + "</small></td><td>" + esc(r.km) + "</td>" +
-        '<td class="num">' + vnd(r.price[4]) + '</td><td class="num num--7">' + vnd(r.price[7]) + "</td></tr>";
+      return "<tr><td><b>" + esc(I.place(r.from, true)) + " ⇄ " + esc(I.place(r.to, true)) + "</b></td>" +
+        "<td>" + esc(I.km(r.km)) + " · " + esc(I.duration(r.hours)) + "</td>" +
+        '<td class="num" data-label="' + esc(carName("4")) + '">' + I.money(r.price[4]) + "</td>" +
+        '<td class="num" data-label="' + esc(carName("7")) + '">' + I.money(r.price[7]) + "</td>" +
+        '<td><button type="button" class="btn btn--sun btn--sm" data-route="' + esc(r.id) + '">' + t("book") + "</button></td></tr>";
     }).join("");
   }
 
-  function renderValues() {
-    var host = $("#valueList"); if (!host) { return; }
-    host.innerHTML = C.values.map(function (v) {
-      return "<li><b>" + esc(v.title) + "</b><p>" + esc(v.text) + "</p></li>";
+  /* ---------------------------------------------------------------- form đặt xe */
+  function fillPlaces() {
+    var bFrom = $("#bFrom"), bTo = $("#bTo"); if (!bFrom || !bTo) { return; }
+    var opts = places().map(function (p) {
+      return '<option value="' + esc(p) + '">' + esc(I.place(p)) + "</option>";
     }).join("");
+    bFrom.innerHTML = opts; bTo.innerHTML = opts;
+    var first = findRoute((C.popular || [])[0]) || C.routes[0];
+    bFrom.value = first.from; bTo.value = first.to;
   }
 
-  /** Trang giới thiệu / liên hệ: danh sách lý do, dịch vụ (tiêu đề + mô tả). */
-  function renderPlainList(sel, items) {
-    var host = $(sel); if (!host || !items) { return; }
-    host.innerHTML = items.map(function (it) {
-      return "<li><h3>" + esc(it.title) + "</h3><p>" + esc(it.text) + "</p></li>";
-    }).join("");
-  }
-
-  function renderStories() {
-    var host = $("#storyGrid"); if (!host) { return; }
-    host.innerHTML = C.quotes.map(function (q) {
-      return '<article class="story bezel rv"><div class="core"><blockquote>' + esc(q.text) + "</blockquote>" +
-        '<div class="story__who"><span aria-hidden="true">' + esc(q.initial) + "</span><div><b>" + esc(q.name) + "</b><small>" + esc(q.where) + "</small></div></div></div></article>";
-    }).join("");
-  }
-
-  function renderFaq() {
-    var host = $("#faqList"); if (!host) { return; }
-    host.innerHTML = C.faq.map(function (f) {
-      return '<div class="rv"><dt>' + esc(f.q) + "</dt><dd>" + esc(f.a) + "</dd></div>";
-    }).join("");
-  }
-
-  function fillSelects() {
-    var opts = C.routes.map(function (r) {
-      return '<option value="' + esc(r.id) + '">' + esc(routeLabel(r)) + "</option>";
-    }).join("");
-    var q = $("#qRoute"); if (q) { q.innerHTML = opts; }
-    var placeOpts = places().map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + "</option>"; }).join("");
-    var bFrom = $("#bFrom"), bTo = $("#bTo");
-    if (bFrom && bTo) {
-      bFrom.innerHTML = placeOpts; bTo.innerHTML = placeOpts;
-      bFrom.value = routeFrom(C.routes[0]); bTo.value = C.routes[0].to;
-    }
-  }
-
-  /** Chọn loại xe trong form đặt xe (ô chọn ở trang đặt xe, nút chọn ở trang chủ). */
-  function setBookCar(car) {
-    var form = $("#bookForm"); if (!form) { return; }
-    var sel = $("select[name=car]", form);
-    if (sel) { sel.value = car; return; }
-    var radio = $('input[name="car"][value="' + car + '"]', form);
-    if (radio) { radio.checked = true; }
-  }
-
-  /* ---------------------------------------------------------------- form đặt xe 2 bước (trang chủ) */
   /** Loại xe hợp với số khách: tới 4 khách xe 4 chỗ, tới 7 khách xe 7 chỗ, đông hơn xe 16 chỗ. */
   function carForPax(pax) {
     var n = parseInt(pax, 10) || 1;
     return n <= 4 ? "4" : n <= 7 ? "7" : "16";
   }
 
-  /** Vẽ các lựa chọn xe kèm giá của chuyến đang chọn, giữ lựa chọn hiện tại nếu còn. */
-  function renderCarChoices() {
-    var host = $("#bCars"), form = $("#bookForm"); if (!host || !form) { return; }
+  function formData(form) {
     var fd = new FormData(form);
-    var current = String(fd.get("car") || carForPax(fd.get("pax")));
-    var r = matchRoute(String(fd.get("from") || ""), String(fd.get("to") || ""));
-    host.innerHTML = C.cars.map(function (c) {
-      var price = r && r.price[c.id] ? vnd(r.price[c.id]) : "Báo giá riêng";
-      return '<label class="qcar"><input type="radio" name="car" value="' + esc(c.id) + '"' + (c.id === current ? " checked" : "") + '>' +
-        '<span class="qcar__box">' + photoTag(c, "", 120, 68) +
-        '<span class="qcar__name">' + esc(c.name) + '<small>Tối đa ' + c.pax + ' khách, ' + esc(c.bags) + '</small></span>' +
-        '<b class="qcar__price">' + price + '</b></span></label>';
-    }).join("");
-    var trip = String(fd.get("trip") || "1c");
-    var note = $("#bNoteTrip");
-    if (note) {
-      note.textContent = !r
-        ? "Tuyến này chưa có giá niêm yết, Thiên Phú báo giá khi gọi lại."
-        : trip === "kh"
-          ? "Giá trên là một chiều. Khứ hồi Thiên Phú báo giá riêng, thường rẻ hơn đặt hai chiều lẻ."
-          : "Giá trọn xe, đã gồm xăng, cầu đường và tài xế.";
-    }
+    var get = function (k) { return String(fd.get(k) || "").trim(); };
+    return {
+      from: get("from"), to: get("to"), trip: TRIPS[get("trip")] ? get("trip") : "1c",
+      date: get("date"), time: get("time"), pax: get("pax"), bags: get("bags"),
+      car: get("car") || carForPax(get("pax")), name: get("name"), phone: get("phone"), note: get("note")
+    };
   }
 
-  /** Bước 1: kiểm tra tuyến và ngày, rồi mở bước 2 (chọn xe, để lại tên và số điện thoại). */
-  function showStep2(form) {
-    var step = $("#bStep2"); if (!step) { return true; }
-    var fd = new FormData(form);
-    var from = String(fd.get("from") || ""), to = String(fd.get("to") || "");
-    var routeOk = from !== to || from === OTHER_PLACE;
-    setErr(form, "to", routeOk ? "" : "Điểm trả đang trùng điểm đón.");
-    setErr(form, "date", fd.get("date") ? "" : "Chọn ngày đón để bên mình xếp xe.");
-    if (!routeOk || !fd.get("date")) {
-      var bad = $('[aria-invalid="true"]', form); if (bad) { bad.focus(); }
-      return false;
-    }
+  /** Vẽ lựa chọn xe kèm giá của chuyến đang chọn, giữ lựa chọn hiện tại. */
+  function renderCarChoices() {
+    var host = $("#bCars"), form = $("#bookForm"); if (!host || !form) { return; }
+    var d = formData(form);
+    var r = matchRoute(d.from, d.to);
+    host.innerHTML = C.cars.map(function (c) {
+      var price = r && r.price[c.id] ? I.money(r.price[c.id]) : t("on_request");
+      return '<label class="qcar"><input type="radio" name="car" value="' + esc(c.id) + '"' + (c.id === d.car ? " checked" : "") + ">" +
+        '<span class="qcar__box"><img src="/' + esc(c.photo) + '" alt="" width="84" height="56">' +
+        '<span class="qcar__name">' + esc(carName(c.id)) + "<small>" + esc(t("max_pax", { n: c.pax })) + ", " + esc(t("bags_" + c.id)) + "</small></span>" +
+        '<b class="qcar__price">' + price + "</b></span></label>";
+    }).join("");
+    var note = $("#bNoteTrip");
+    if (note) { note.textContent = !r ? t("note_noroute") : d.trip === "kh" ? t("note_kh") : t("note_ok"); }
+  }
+
+  function setCar(id) {
+    var radio = $('#bCars input[value="' + id + '"]');
+    if (radio) { radio.checked = true; return; }
+    var pax = $("#bPax");
+    if (pax) { pax.value = id === "16" ? "10" : String(findCar(id).pax); }
+    renderCarChoices();
+  }
+
+  function setErr(form, name, msg) {
+    var p = $('[data-err="' + name + '"]', form), input = $('[name="' + name + '"]', form);
+    if (p) { p.textContent = msg || ""; }
+    if (input) { if (msg) { input.setAttribute("aria-invalid", "true"); } else { input.removeAttribute("aria-invalid"); } }
+  }
+
+  function focusFirstError(form) { var bad = $('[aria-invalid="true"]', form); if (bad) { bad.focus(); } }
+
+  /** Bước 1 hợp lệ (tuyến khác nhau, đã chọn ngày) thì mở bước 2. */
+  function showStep2(form, quiet) {
+    var step = $("#bStep2"); if (!step) { return; }
+    var d = formData(form);
+    var routeOk = d.from !== d.to || d.from === OTHER_PLACE;
+    setErr(form, "to", routeOk ? "" : t("err_same"));
+    setErr(form, "date", d.date ? "" : t("err_date"));
+    if (!routeOk || !d.date) { if (!quiet) { focusFirstError(form); } return; }
     var wasHidden = step.hidden;
     renderCarChoices();
     step.hidden = false;
@@ -253,268 +191,205 @@
       step.scrollIntoView({ behavior: "smooth", block: "start" });
       window.setTimeout(function () { var n = $("#bName"); if (n) { n.focus({ preventScroll: true }); } }, 500);
     }
-    return true;
   }
 
-  function wireTwoStep(form) {
-    var show = $("#bShow"); if (!show) { return; }
-    show.addEventListener("click", function () { showStep2(form); });
-    var swap = $("#bSwap"), bFrom = $("#bFrom"), bTo = $("#bTo");
-    if (swap && bFrom && bTo) {
-      swap.addEventListener("click", function () {
-        var t = bFrom.value; bFrom.value = bTo.value; bTo.value = t;
-        renderCarChoices();
-      });
-    }
-    var pax = $("#bPax");
-    if (pax) { pax.addEventListener("change", function () { setBookCar(carForPax(pax.value)); renderCarChoices(); }); }
-    form.addEventListener("change", function (e) {
-      if (e.target.name === "from" || e.target.name === "to" || e.target.name === "trip") { renderCarChoices(); }
-    });
+  /** Chọn sẵn tuyến trong form rồi cuộn tới form; chưa chọn ngày thì đưa con trỏ vào ô ngày. */
+  function pickRoute(id, carId) {
+    var r = findRoute(id), form = $("#bookForm");
+    if (!r) { return; }
+    if (!form) { window.location.href = I.path("/dat-xe") + "?tuyen=" + encodeURIComponent(id) + (carId ? "&xe=" + carId : ""); return; }
+    $("#bFrom").value = r.from; $("#bTo").value = r.to;
+    if (carId) { setCar(carId); }
     renderCarChoices();
+    $("#dat-xe").scrollIntoView({ behavior: "smooth", block: "start" });
+    var date = $("#bDate");
+    if (date && !date.value) { window.setTimeout(function () { date.focus({ preventScroll: true }); }, 600); }
+    else { showStep2(form, true); }
   }
 
-  /** Đặt Điểm đi / Điểm đến của form theo một tuyến có sẵn. */
-  function setBookRoute(r) {
-    var bFrom = $("#bFrom"), bTo = $("#bTo");
-    if (bFrom && bTo) { bFrom.value = routeFrom(r); bTo.value = r.to; }
-    updateBookPrice();
-    renderCarChoices();
+  function pickCar(id) {
+    var form = $("#bookForm");
+    if (!form) { window.location.href = I.path("/dat-xe") + "?xe=" + id; return; }
+    setCar(id);
+    $("#dat-xe").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /** Dòng giá ngay dưới form: giá niêm yết của chuyến đang chọn, hoặc báo giá riêng. */
-  function updateBookPrice() {
-    var out = $("#bPrice"), form = $("#bookForm"); if (!out || !form) { return; }
-    var fd = new FormData(form);
-    var d = { from: String(fd.get("from") || ""), to: String(fd.get("to") || ""), car: String(fd.get("car") || "4"), trip: "1c" };
-    if (d.from === d.to) { out.textContent = "Điểm đi và điểm đến đang trùng nhau."; return; }
-    var t = tripInfo(d);
-    out.textContent = t.value
-      ? "Giá trọn xe " + d.car + " chỗ, một chiều: " + t.price
-      : "Chuyến này báo giá riêng, Thiên Phú gọi lại ngay sau khi nhận yêu cầu.";
+  function paxText(p, forceVi) { return p === "10" ? (forceVi ? "8 – 14 khách" : t("pax_n", { n: "8–14" })) : t("pax_n", { n: p }, forceVi); }
+  function bagsText(b, forceVi) {
+    return b === "0" ? t("bags_none", null, forceVi) : b === "5" ? t("bags_many", null, forceVi) : t("bags_n", { n: b }, forceVi);
   }
 
-  /* ---------------------------------------------------------------- báo giá tức thì */
-  function updateQuote() {
-    var sel = $("#qRoute"); if (!sel) { return; }
-    var r = findRoute(sel.value);
-    var car = ($('input[name="car"]:checked', $("#bao-gia")) || {}).value || "4";
-    $("#qPrice").textContent = vnd(r.price[car]);
-    $("#qMeta").textContent = r.km + ", khoảng " + r.hours.replace("≈ ", "");
-    setBookCar(car);
-    setBookRoute(r);
+  /** Tin nhắn đặt xe. `forceVi`: bản tiếng Việt để chủ xe đọc. */
+  function compose(d, forceVi) {
+    var tt = function (k, v) { return t(k, v, forceVi); };
+    var price = listedPrice(d);
+    var date = d.date ? d.date.split("-").reverse().join("/") : "";
+    return tt("msg_hello") + " " + carName(d.car, forceVi) + " " + tt("msg_from") + " " + I.place(d.from, false, forceVi) + " " +
+      tt("msg_to") + " " + I.place(d.to, false, forceVi) + " (" + tt(TRIPS[d.trip]) + "), " + tt("msg_on") + " " + date +
+      (d.time ? " " + tt("msg_at") + " " + d.time : "") + ", " + paxText(d.pax, forceVi) + ", " + tt("msg_bags") + ": " + bagsText(d.bags, forceVi) + ". " +
+      tt("msg_price") + ": " + (price ? I.money(price, forceVi) : tt("on_request")) + ". " +
+      tt("msg_name") + ": " + d.name + ", " + tt("msg_phone") + ": " + d.phone + "." + (d.note ? " " + tt("msg_note") + ": " + d.note : "");
   }
 
-  function wireQuote() {
-    var form = $("#bao-gia"); if (!form) { return; }
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
-    form.addEventListener("change", updateQuote);
-    updateQuote();
-  }
-
-  /* ---------------------------------------------------------------- form yêu cầu */
-  function setErr(form, name, msg) {
-    var p = $('[data-err="' + name + '"]', form);
-    var input = $('[name="' + name + '"]', form);
-    if (p) { p.textContent = msg || ""; }
-    if (input) {
-      if (msg) { input.setAttribute("aria-invalid", "true"); } else { input.removeAttribute("aria-invalid"); }
-    }
+  /** Tin gửi đi: tiếng Việt giữ nguyên; tiếng Anh/Nga kèm bản tiếng Việt cho chủ xe. */
+  function message(d) {
+    return I.lang === "vi" ? compose(d, true) : compose(d, false) + "\n\n[VI] " + compose(d, true);
   }
 
   function validate(form, d) {
-    var ok = true;
-    setErr(form, "name", d.name.length < 2 ? "Cho Thiên Phú biết tên để tiện xưng hô." : "");
-    ok = ok && d.name.length >= 2;
-    var phoneOk = /^(\+84|0)(\d[\s.]?){8,10}$/.test(d.phone);
-    setErr(form, "phone", phoneOk ? "" : "Số điện thoại chưa đúng, ví dụ 0912 345 678.");
-    ok = ok && phoneOk;
-    var routeOk = d.from !== d.to || d.from === OTHER_PLACE;
-    setErr(form, "to", routeOk ? "" : "Điểm đến đang trùng điểm đi.");
-    ok = ok && routeOk;
-    setErr(form, "date", d.date ? "" : "Chọn ngày đi để bên mình xếp xe.");
-    ok = ok && !!d.date;
-    return ok;
+    var nameOk = d.name.length >= 2;
+    var digits = d.phone.replace(/\D/g, "");
+    var phoneOk = /^(\+84|0)(\d[\s.]?){8,10}$/.test(d.phone) || (/^\+?[\d\s().-]+$/.test(d.phone) && digits.length >= 8 && digits.length <= 15);
+    setErr(form, "name", nameOk ? "" : t("err_name"));
+    setErr(form, "phone", phoneOk ? "" : t("err_phone"));
+    return nameOk && phoneOk;
   }
 
-  function paxLabel(p) { return p === "10" ? "8 – 14" : p; }
-  function bagsLabel(b) { return b === "0" ? "không có" : b === "5" ? "từ 5 vali" : b + " vali"; }
+  function showOk(text) { var el = $("#bookOk"); if (el) { el.textContent = text; el.hidden = false; } }
 
-  function composeMessage(d) {
-    var t = tripInfo(d);
-    var carName = "xe " + d.car + " chỗ";
-    var price = t.price;
-    var dateVi = d.date ? d.date.split("-").reverse().join("/") : "";
-    return "Chào Thiên Phú Travel, mình muốn đặt " + carName + " " + t.name +
-      " (" + TRIP_LABEL[d.trip] + ") ngày " + dateVi + (d.time ? " lúc " + d.time : "") +
-      (d.pax ? ", " + paxLabel(d.pax) + " khách" : "") + (d.bags ? ", hành lý " + bagsLabel(d.bags) : "") +
-      (d.pickup ? ", đón tại " + d.pickup : "") +
-      ". Giá trên web: " + price + "." +
-      " Tên: " + d.name + ", SĐT: " + d.phone + "." + (d.note ? " Ghi chú: " + d.note : "");
+  function copyText(s) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(s).then(function () { return true; }, function () { return false; });
+    }
+    return Promise.resolve(false);
   }
 
-  /** Điền sẵn tuyến và loại xe từ URL (thẻ điểm đến ở trang khác dẫn sang). */
-  function prefillFromUrl(form) {
-    var route = urlParam("tuyen"), car = urlParam("xe");
-    if (route && findRoute(route).id === route) { setBookRoute(findRoute(route)); }
-    if (car === "4" || car === "7" || car === "16") { setBookCar(car); }
+  /** Gửi bản sao yêu cầu (tiếng Việt) về Sheet/email của Thiên Phú. */
+  function sendToInbox(d, via) {
+    if (!window.TP_MAIL) { return Promise.resolve(false); }
+    var price = listedPrice(d);
+    return window.TP_MAIL.send({
+      name: d.name, phone: d.phone, route: I.place(d.from, false, true) + " đi " + I.place(d.to, false, true),
+      car: carName(d.car, true), trip: t(TRIPS[d.trip], null, true), date: d.date, timePick: d.time,
+      pax: paxText(d.pax, true), pickup: "", price: price ? I.money(price, true) : "báo giá riêng",
+      note: "Hành lý: " + bagsText(d.bags, true) + ". Ngôn ngữ web: " + I.lang + ". " + d.note,
+      via: via, message: compose(d, true)
+    });
+  }
+
+  function trackLead(d) {
+    if (!window.TP_TRACK) { return; }
+    window.TP_TRACK.lead({ route: I.place(d.from, false, true) + " đi " + I.place(d.to, false, true), car: carName(d.car, true), value: listedPrice(d) });
+  }
+
+  function submit(form, via) {
+    var d = formData(form);
+    if (!validate(form, d)) { focusFirstError(form); return; }
+    var msg = message(d);
+    var mailed = sendToInbox(d, via);
+    trackLead(d);
+    if (via === "email") {
+      $$('button[type="submit"]', form).forEach(function (b) { b.disabled = true; });
+      mailed.then(function (sent) {
+        $$('button[type="submit"]', form).forEach(function (b) { b.disabled = false; });
+        showOk(sent ? t("ok_sent") : t("ok_fail", { x: "+84 964 559 794" }));
+      });
+      return;
+    }
+    if (via === "whatsapp") {
+      window.open("https://wa.me/" + C.brand.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      showOk(t("ok_wa"));
+      return;
+    }
+    copyText(msg).then(function (copied) {
+      window.open("https://zalo.me/" + C.brand.zalo, "_blank", "noopener");
+      showOk(copied ? t("ok_zalo_copy") : t("ok_zalo_open", { x: msg }));
+    });
   }
 
   function wireBookForm() {
     var form = $("#bookForm"); if (!form) { return; }
-    var ok = $("#bookOk");
-    var dateInput = $("#bDate");
-    if (dateInput) { dateInput.min = new Date().toISOString().slice(0, 10); }
-    prefillFromUrl(form);
-    wireTwoStep(form);
-    form.addEventListener("change", updateBookPrice);
-    updateBookPrice();
+    fillPlaces();
+    var date = $("#bDate");
+    if (date) {
+      var now = new Date();
+      date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    var route = findRoute(urlParam("tuyen"));
+    if (route) { $("#bFrom").value = route.from; $("#bTo").value = route.to; }
+    var car = urlParam("xe");
+    if (car === "4" || car === "7" || car === "16") { setCar(car); }
+    renderCarChoices();
+
+    $("#bShow").addEventListener("click", function () { showStep2(form); });
+    $("#bSwap").addEventListener("click", function () {
+      var a = $("#bFrom"), b = $("#bTo"), x = a.value; a.value = b.value; b.value = x;
+      renderCarChoices();
+    });
+    form.addEventListener("change", function (e) {
+      var n = e.target.name;
+      if (n === "pax") { var r = $('#bCars input[value="' + carForPax(e.target.value) + '"]'); if (r) { r.checked = true; } }
+      if (n === "from" || n === "to" || n === "trip" || n === "pax") { renderCarChoices(); }
+      if (n === "date" && e.target.value) { setErr(form, "date", ""); }
+    });
 
     var via = "zalo";
     $$('button[type="submit"]', form).forEach(function (b) {
       b.addEventListener("click", function () { via = b.getAttribute("data-via") || "zalo"; });
     });
-
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var step2 = $("#bStep2");
-      if (step2 && step2.hidden) { showStep2(form); return; }
-      var fd = new FormData(form);
-      var d = {
-        name: String(fd.get("name") || "").trim(),
-        phone: String(fd.get("phone") || "").trim(),
-        from: String(fd.get("from") || ""),
-        to: String(fd.get("to") || ""),
-        car: String(fd.get("car") || "4"),
-        trip: TRIP_LABEL[fd.get("trip")] ? String(fd.get("trip")) : "1c",
-        date: String(fd.get("date") || ""),
-        time: String(fd.get("time") || ""),
-        pax: String(fd.get("pax") || "").trim(),
-        pickup: String(fd.get("pickup") || "").trim(),
-        bags: String(fd.get("bags") || ""),
-        note: String(fd.get("note") || "").trim()
-      };
-      if (!validate(form, d)) {
-        var bad = $('[aria-invalid="true"]', form); if (bad) { bad.focus(); }
-        return;
-      }
-      var msg = composeMessage(d);
-      var mailed = sendToInbox(d, msg, via);
-      trackLead(d);
-      if (via === "email") {
-        setBusy(form, true);
-        mailed.then(function (sent) {
-          setBusy(form, false);
-          showOk(ok, sent
-            ? "Đã gửi yêu cầu. Thiên Phú sẽ gọi hoặc nhắn lại cho bạn trong ít phút."
-            : "Chưa gửi được. Bạn thử lại hoặc gọi " + C.brand.hotline[1] + " giúp mình.");
-        });
-        return;
-      }
-      if (via === "whatsapp") {
-        window.open("https://wa.me/" + C.brand.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-        showOk(ok, "Đã mở WhatsApp với tin nhắn soạn sẵn. Bấm gửi là xong.");
-        return;
-      }
-      copyText(msg).then(function (copied) {
-        window.open("https://zalo.me/" + C.brand.zalo, "_blank", "noopener");
-        showOk(ok, copied
-          ? "Đã sao chép nội dung đặt xe. Dán vào khung chat Zalo vừa mở rồi gửi."
-          : "Đã mở Zalo. Nhắn giúp: " + msg);
+      var step = $("#bStep2");
+      if (step && step.hidden) { showStep2(form); return; }
+      submit(form, via);
+    });
+  }
+
+  /* ---------------------------------------------------------------- nút trên thẻ */
+  function wireCardButtons() {
+    document.addEventListener("click", function (e) {
+      var r = e.target.closest("[data-route]");
+      if (r) { pickRoute(r.getAttribute("data-route")); return; }
+      var c = e.target.closest("[data-car]");
+      if (c) { pickCar(c.getAttribute("data-car")); }
+    });
+  }
+
+  /* ---------------------------------------------------------------- menu, ngôn ngữ, đầu trang */
+  function wireHeader() {
+    var hdr = $("#hdr"), nav = $("#mainNav"), toggle = $("#navToggle");
+    if (toggle && nav) {
+      toggle.addEventListener("click", function () {
+        var open = !nav.classList.contains("is-open");
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
       });
-    });
-  }
-
-  /** Gửi bản sao yêu cầu về hộp thư/Sheet của Thiên Phú (nếu đã cấu hình formUrl). */
-  function sendToInbox(d, msg, via) {
-    if (!window.TP_MAIL) { return Promise.resolve(false); }
-    var t = tripInfo(d);
-    return window.TP_MAIL.send({
-      name: d.name, phone: d.phone, route: t.name, car: "Xe " + d.car + " chỗ",
-      trip: TRIP_LABEL[d.trip], date: d.date, timePick: d.time, pax: d.pax ? paxLabel(d.pax) : "", pickup: d.pickup,
-      price: t.price, note: (d.bags ? "Hành lý: " + bagsLabel(d.bags) + ". " : "") + d.note, via: via, message: msg
-    });
-  }
-
-  /** Báo sự kiện Lead cho Pixel/Google khi yêu cầu hợp lệ đã được gửi đi. */
-  function trackLead(d) {
-    if (!window.TP_TRACK) { return; }
-    var t = tripInfo(d);
-    window.TP_TRACK.lead({ route: t.name, car: "Xe " + d.car + " chỗ", value: t.value });
-  }
-
-  /** Khóa/mở các nút gửi trong lúc chờ phản hồi. */
-  function setBusy(form, busy) {
-    $$('button[type="submit"]', form).forEach(function (b) { b.disabled = busy; });
-  }
-
-  function copyText(t) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; });
+      nav.addEventListener("click", function (e) { if (e.target.closest("a")) { nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); } });
     }
-    return Promise.resolve(false);
-  }
-
-  function showOk(el, text) {
-    if (!el) { return; }
-    el.textContent = text;
-    el.hidden = false;
-  }
-
-  /* ---------------------------------------------------------------- nav */
-  function wireNav() {
-    var toggle = $("#navToggle"), overlay = $("#navOverlay");
-    if (!toggle || !overlay) { return; }
-    function setOpen(open) {
-      if (open) {
-        overlay.hidden = false;
-        window.requestAnimationFrame(function () { overlay.classList.add("is-open"); });
-      } else {
-        overlay.classList.remove("is-open");
-        window.setTimeout(function () { overlay.hidden = true; }, 500);
-      }
-      document.body.classList.toggle("is-locked", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    var btn = $("#langBtn"), list = $("#langList");
+    if (btn && list) {
+      var setOpen = function (open) { list.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+      btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(list.hidden); });
+      document.addEventListener("click", function (e) { if (!e.target.closest("#langBox")) { setOpen(false); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); } });
+      /* Giữ tham số (?tuyen=...) khi đổi ngôn ngữ. */
+      $$("a", list).forEach(function (a) { a.href = a.getAttribute("href") + window.location.search; });
     }
-    toggle.addEventListener("click", function () { setOpen(toggle.getAttribute("aria-expanded") !== "true"); });
-    overlay.addEventListener("click", function (e) { if (e.target.closest("a")) { setOpen(false); } });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !overlay.hidden) { setOpen(false); } });
+    if (hdr) {
+      var onScroll = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 8); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
   }
 
-  /* Hiện dần khi cuộn tới. Không có IntersectionObserver thì hiện luôn. */
-  function wireReveal() {
-    /* Gán chỉ số cho con trong lưới để hiện lần lượt. */
-    $$(".cars, .shots, .dests, .stories, .faq, .values, .why, .services, .contacts, #priceBody").forEach(function (grid) {
-      Array.prototype.forEach.call(grid.children, function (el, i) {
-        el.classList.add("rv"); el.style.setProperty("--i", i);
+  /* ---------------------------------------------------------------- lọc ảnh */
+  function wireGallery() {
+    $$(".chips").forEach(function (group) {
+      var shots = $$(".shot", group.parentNode);
+      group.addEventListener("click", function (e) {
+        var chip = e.target.closest(".chip"); if (!chip) { return; }
+        var f = chip.getAttribute("data-filter");
+        $$(".chip", group).forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+        shots.forEach(function (s) { s.hidden = f !== "all" && s.getAttribute("data-cat") !== f; });
       });
     });
-    var items = $$(".rv");
-    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-    items.forEach(function (el) { io.observe(el); });
-    /* Lưới an toàn: sau 6 giây hiện hết, phòng trường hợp observer không bắn. */
-    window.setTimeout(function () { items.forEach(function (el) { el.classList.add("in"); }); }, 6000);
   }
 
-  /* ---------------------------------------------------------------- init */
+  renderRoutes();
   renderCars();
-  renderGallery();
-  renderDests();
   renderPrices();
-  renderValues();
-  renderStories();
-  renderFaq();
-  renderPlainList("#whyList", C.why);
-  renderPlainList("#serviceList", C.services);
-  fillSelects();
-  wireQuote();
   wireBookForm();
-  wireNav();
-  wireReveal();
+  wireCardButtons();
+  wireHeader();
+  wireGallery();
 })();
