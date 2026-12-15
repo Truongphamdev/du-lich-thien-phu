@@ -523,18 +523,30 @@ body:has(.bm[open]) { overflow: hidden; }
   .lang__btn span { display: none; }
   .hero__banner { min-height: 0; }
   .hero__banner::after { background: linear-gradient(180deg, rgba(7, 26, 58, .55), rgba(7, 26, 58, .8)); }
-  .hero__copy { padding: 34px 0 104px; }
-  .hero__title { font-size: min(7.4vw, 40px); }
-  .hero__perks { gap: 12px; justify-content: space-between; }
-  .hero__perks li { width: 72px; font-size: 11.5px; }
-  .hero__perks span { width: 44px; height: 44px; }
-  .hero__perks .ic { width: 22px; height: 22px; }
-  .qbook { margin-top: -80px; }
-  .qbook__form { padding: 14px; }
-  .qbook__tabs { grid-template-columns: 1fr 1fr; }
-  .qbook__swap { grid-column: 1 / -1; justify-self: end; padding: 0 4px; }
-  .qbook__grid { grid-template-columns: 1fr; }
-  .qbook__steps { flex-direction: column; align-items: flex-start; gap: 8px; }
+  /* Đầu trang và form đặt xe gọn như web mẫu: 2 ô một hàng, đầu trang thấp */
+  .hero__copy { padding: 22px 0 78px; }
+  .hero__title { font-size: min(6.8vw, 34px); }
+  .hero__routes { margin-top: 8px; font-size: 13px; line-height: 1.4; }
+  .hero__perks { gap: 8px; justify-content: space-between; margin-top: 14px; }
+  .hero__perks li { width: 64px; gap: 5px; font-size: 10.5px; }
+  .hero__perks span { width: 36px; height: 36px; }
+  .hero__perks .ic { width: 18px; height: 18px; }
+  .qbook { margin-top: -62px; }
+  .qbook__form { padding: 12px; border-radius: 16px; }
+  .qbook__tabs { grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 10px; }
+  .qbook__tabs span { padding: 9px 6px; font-size: 14px; }
+  .qbook__swap { padding: 4px 2px; font-size: 13px; gap: 4px; }
+  .qbook__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qf { padding: 6px 8px 5px 32px; }
+  .qf > .ic { left: 9px; width: 18px; height: 18px; }
+  .qf label { font-size: 11px; }
+  .qf select, .qf input { font-size: 14px; min-height: 24px; padding: 1px 0 2px; }
+  .qf select { padding-right: 16px; background-size: 14px; text-overflow: ellipsis; }
+  .qf input::-webkit-calendar-picker-indicator { display: none; }
+  .qbook__form > .btn { margin-top: 10px; min-height: 48px; }
+  .qbook__steps { justify-content: space-between; gap: 6px; margin-top: 10px; padding: 10px 8px; }
+  .qbook__steps li { flex: 1; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.25; text-align: center; }
+  .qbook__steps .ic { display: none; }
   .sec__head { flex-direction: column; align-items: flex-start; }
   .routes { grid-template-columns: 1fr 1fr; gap: 12px; }
   .route__body { padding: 10px 12px 12px; }
@@ -568,6 +580,13 @@ body:has(.bm[open]) { overflow: hidden; }
 
 /* Điện thoại nhỏ (320–380px): nút đặt xe trong bảng giá xuống dòng riêng */
 @media (max-width: 380px) {
+  .qbook__swap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .qbook__swap .ic { width: 20px; height: 20px; }
+  .qf { padding-left: 28px; }
+  .qf > .ic { left: 7px; width: 16px; height: 16px; }
+  .qbook__tabs span { font-size: 13px; padding: 8px 4px; }
+  .qf select, .qf input { font-size: 13px; }
+  .qbook__form > .btn { font-size: 14px; padding: 10px 12px; }
   .ptable td.num { font-size: 15px; }
   #dich-vu .why { grid-template-columns: 1fr; }
   .help__btns { grid-template-columns: 1fr; }

@@ -320,7 +320,7 @@ class Page(MorePages):
         <div class="qbook__tabs" role="radiogroup" aria-label="{t("trip_label")}">
           <label><input type="radio" name="trip" value="1c" checked><span>{t("trip_1c")}</span></label>
           <label><input type="radio" name="trip" value="kh"><span>{t("trip_kh")}</span></label>
-          <button type="button" class="qbook__swap" id="bSwap">{icon("swap", "ic ic--sm")}{t("swap")}</button>
+          <button type="button" class="qbook__swap" id="bSwap">{icon("swap", "ic ic--sm")}<span>{t("swap")}</span></button>
         </div>
         <div class="qbook__grid">
           <div class="qf">{icon("pin")}<label for="bFrom">{t("f_from")}</label><select id="bFrom" name="from" required></select></div>
