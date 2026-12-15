@@ -38,12 +38,6 @@ WA = "https://wa.me/84964559794"
 EMAIL = "phanson25042102@gmail.com"
 FACEBOOK = "https://www.facebook.com/share/19cJy7iHVu/?mibextid=wwXIfr"
 
-FAVICON = (
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E"
-    "%3Crect width='40' height='40' rx='10' fill='%230B2A5B'/%3E"
-    "%3Cpath d='M8 23c4-9 9-13 18-13 3 0 6 1 7 2-2 5-7 9-13 9H8z' fill='%231A63D8'/%3E"
-    "%3Cpath d='M8 23h22c0 4-2 6-6 6H14c-4 0-6-2-6-6z' fill='%23FFC61A'/%3E%3C/svg%3E"
-)
 
 # ---------------------------------------------------------------- icon (SVG 24x24, vẽ bằng currentColor)
 ICON = {
@@ -183,7 +177,8 @@ class Page(MorePages):
 <link rel="canonical" href="{canonical}">
 {alts}<link rel="alternate" hreflang="x-default" href="{x_default}">
 <meta name="facebook-domain-verification" content="80flu518w3gnijym9yvctttt11ngsz">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -202,7 +197,7 @@ class Page(MorePages):
             '"name":"Thiên Phú Travel","url":"' + SITE + url(self.lang) + '","foundingDate":"2011",'
             '"areaServed":["Ho Chi Minh City","Mui Ne","Da Lat","Nha Trang","Cam Ranh","Phu Yen","Quy Nhon","Vung Tau","Can Tho"],'
             '"telephone":"+84964559794","email":"' + EMAIL + '","sameAs":["' + FACEBOOK + '"],'
-            '"openingHours":"Mo-Su 00:00-24:00","priceRange":"400.000₫ - 10.000.000₫"}</script>\n'
+            '"openingHours":"Mo-Su 00:00-24:00","logo":"' + SITE + '/img/logo-full.png","priceRange":"400.000₫ - 10.000.000₫"}</script>\n'
         )
 
     def lang_menu(self) -> str:
@@ -232,7 +227,7 @@ class Page(MorePages):
         return f'''<header class="hdr" id="hdr">
   <div class="wrap hdr__in">
     <a class="logo" href="{url(self.lang)}" aria-label="{self.t("logo_label")}">
-      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0B2A5B"/><path d="M7 23c4-9 9-13 18-13 3 0 6 1 8 2-2 5-7 9-13 9H7z" fill="#3B82F6"/><path d="M7 23h24c0 4-2 6-6 6H13c-4 0-6-2-6-6z" fill="#FFC61A"/><circle cx="13" cy="29.5" r="2.6" fill="#fff"/><circle cx="25" cy="29.5" r="2.6" fill="#fff"/></svg>
+      <img class="logo__mark" src="/img/logo-mark.png" alt="" width="48" height="48">
       <span class="logo__text"><b>Thiên Phú</b><small>Travel</small></span>
     </a>
     <nav class="hdr__nav" id="mainNav" aria-label="{self.t("nav_label")}"><ul>{self.nav_links()}</ul></nav>
@@ -251,7 +246,7 @@ class Page(MorePages):
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
-      <p class="logo__text"><b>Thiên Phú</b><small>Travel</small></p>
+      <p class="ftr__logo"><span class="ftr__mark"><img src="/img/logo-mark.png" alt="" width="48" height="48" loading="lazy"></span><span class="logo__text"><b>Thiên Phú</b><small>Travel</small></span></p>
       <p>{self.t("ftr_about")}</p>
       <a class="ftr__fb" href="{FACEBOOK}" target="_blank" rel="noopener">{icon("fb")}Facebook</a>
     </div>
